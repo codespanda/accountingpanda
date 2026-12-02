@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare Pages
 
 on:
   push:
@@ -7,15 +7,14 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  deployments: write
 
 concurrency:
-  group: pages
+  group: cloudflare-pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,17 +27,11 @@ jobs:
         env:
           # Fail the deploy rather than ship empty app-shell pages if rendering breaks.
           PRERENDER_STRICT: "1"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # Needs the repo secret CLOUDFLARE_API_TOKEN (permission: Account > Cloudflare Pages > Edit).
+      # Deploys to the existing Pages project "accountingpanda".
+      - uses: cloudflare/wrangler-action@v3
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 8e16b19110c3bd46f60db470655da70c
+          gitHubToken: ${{ github.token }}
+          command: pages deploy dist --project-name=accountingpanda --branch=main --commit-dirty=true

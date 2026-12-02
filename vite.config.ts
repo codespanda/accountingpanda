@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 /**
- * Content Security Policy for the built site (GitHub Pages can't send headers, so it's a <meta> tag).
+ * Content Security Policy for the built site (kept as a <meta> tag; other security headers live in public/_headers).
  * Build-only: the dev server needs inline scripts for hot reload. Every external host the site uses
  * is listed here; add a host before adding a new third-party script, form target or API.
  */

@@ -1,5 +1,5 @@
 // Generates a real `index.html` inside a matching folder for every known
-// static route (e.g. dist/blog/index.html), so GitHub Pages serves those
+// static route (e.g. dist/blog/index.html), so Cloudflare Pages serves those
 // URLs with an actual 200 status instead of falling back to 404.html.
 // Googlebot (and other crawlers) refuse to index a page that returns 404,
 // even if the body content is valid — this is what makes those routes
@@ -205,7 +205,7 @@ const MIME = {
   ".xml": "application/xml",
 }
 
-/** Serves dist/ with every unknown path falling back to the app shell, like GitHub Pages' 404.html. */
+/** Serves dist/ with every unknown path falling back to the app shell, like the host's 404.html. */
 function startServer() {
   const server = createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname)
@@ -307,7 +307,7 @@ if (!chrome) {
   }
 }
 
-// GitHub Pages serves 404.html for unknown paths — it must stay the plain shell.
+// Cloudflare Pages serves 404.html (with a 404 status) for unknown paths — it must stay the plain shell.
 writeFileSync(join(distDir, "404.html"), indexHtml)
 for (const route of ["", ...routes]) {
   if (route === "" && !rendered.has("")) continue // dist/index.html is already the shell

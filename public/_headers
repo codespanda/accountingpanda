@@ -1,0 +1,7 @@
+# Cloudflare Pages response headers. The Content-Security-Policy stays a <meta> tag
+# (see vite.config.ts); these are the headers a <meta> tag can't set.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

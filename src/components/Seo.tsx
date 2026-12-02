@@ -70,7 +70,7 @@ export function Seo({
 }: SeoProps) {
   useEffect(() => {
     const fullTitle = `${title} | ${SITE_NAME}`
-    // GitHub Pages 301-redirects a directory request without a trailing
+    // Cloudflare Pages 308-redirects a directory request without a trailing
     // slash (e.g. /blog) to the canonical form (/blog/) — that's the URL a
     // fresh crawl actually lands on with a 200, so declare it here too
     // rather than pointing canonical at a URL that itself redirects.
