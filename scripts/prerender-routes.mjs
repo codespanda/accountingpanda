@@ -126,8 +126,13 @@ for (const slug of studioSlugs) {
   if (!routes.includes(`blog/${slug}`)) routes.push(`blog/${slug}`)
 }
 
-// Routes that get the plain app shell instead of a rendered page.
-const shellOnly = new Set(["certificate"])
+// Routes that get the plain app shell instead of a rendered page: the
+// certificate viewer, the learner login pages, and course pages that need a
+// signed-in learner (they'd only render a redirect to the login page).
+const shellOnly = new Set(["certificate", "login", "account", "reset-password"])
+for (const route of ["login", "account", "reset-password"]) if (!routes.includes(route)) routes.push(route)
+const isProtectedLearningRoute = (route) =>
+  /^learning\/.+\/(modules\/\d+|final-test|assignment|certificate|progress)$/.test(route)
 
 // Course lessons live in src/content/lessons/<category>--<slug>.ts, keyed by
 // module index. Pre-render a page for every module that has lessons.
@@ -265,7 +270,7 @@ function writePage(route, html) {
   writeFileSync(join(dir, "index.html"), html)
 }
 
-const toRender = ["", ...routes.filter((r) => !shellOnly.has(r))]
+const toRender = ["", ...routes.filter((r) => !shellOnly.has(r) && !isProtectedLearningRoute(r))]
 const rendered = new Map()
 const chrome = findChrome()
 

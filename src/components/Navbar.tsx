@@ -1,8 +1,9 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { ArrowUpRight, Menu, X } from "lucide-react"
+import { ArrowUpRight, Menu, UserRound, X } from "lucide-react"
 import { asset } from "@/lib/asset"
 import { ConsultationLink } from "@/components/ConsultationDialog"
+import { useAuth } from "@/lib/useAuth"
 
 const navLinks = [
   { label: "Services", href: "/#services" },
@@ -15,6 +16,13 @@ const AI_INVOICE_URL = "https://ai-invoice.accountingpanda.com/"
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  const auth = useAuth()
+  // Learner login link: "Log in" for visitors, the learner's first name once signed in.
+  const account = auth.enabled
+    ? auth.user
+      ? { label: auth.profile?.fullName.split(" ")[0] || "My account", href: "/account" }
+      : { label: "Log in", href: "/login" }
+    : null
 
   return (
     <header className="bento-container sticky top-0 z-50 pt-5">
@@ -29,12 +37,12 @@ export function Navbar() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-1 text-[15px] font-semibold lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0.5 whitespace-nowrap text-[15px] font-semibold lg:flex xl:gap-1" aria-label="Main">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               to={link.href}
-              className="rounded-full px-4 py-2.5 text-bento-ink transition-colors hover:bg-bento-canvas"
+              className="rounded-full px-3 py-2.5 text-bento-ink xl:px-4 transition-colors hover:bg-bento-canvas"
             >
               {link.label}
             </Link>
@@ -43,11 +51,20 @@ export function Navbar() {
             href={AI_INVOICE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 rounded-full px-4 py-2.5 text-bento-ink transition-colors hover:bg-bento-canvas"
+            className="flex items-center gap-1 rounded-full px-3 py-2.5 text-bento-ink xl:px-4 transition-colors hover:bg-bento-canvas"
           >
             AI Invoice
             <ArrowUpRight className="h-4 w-4 text-bento-forest" aria-hidden="true" />
           </a>
+          {account && (
+            <Link
+              to={account.href}
+              className="flex items-center gap-1.5 rounded-full px-3 py-2.5 text-bento-ink xl:px-4 transition-colors hover:bg-bento-canvas"
+            >
+              <UserRound className="h-4 w-4 text-bento-forest" aria-hidden="true" />
+              {account.label}
+            </Link>
+          )}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -91,6 +108,16 @@ export function Navbar() {
               AI Invoice
               <ArrowUpRight className="h-4 w-4 text-bento-forest" aria-hidden="true" />
             </a>
+            {account && (
+              <Link
+                to={account.href}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-1.5 rounded-full px-4 py-3 text-[15px] font-semibold text-bento-ink hover:bg-bento-canvas"
+              >
+                <UserRound className="h-4 w-4 text-bento-forest" aria-hidden="true" />
+                {account.label}
+              </Link>
+            )}
             <ConsultationLink
               onClick={() => setOpen(false)}
               className="mt-2 flex h-12 items-center justify-center rounded-full bg-bento-forest text-[15px] font-bold text-white sm:hidden"

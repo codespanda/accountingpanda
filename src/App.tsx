@@ -5,6 +5,11 @@ import { Footer } from "@/components/Footer"
 import { ScrollToHash } from "@/components/ScrollToHash"
 import { ConsultationProvider } from "@/components/ConsultationDialog"
 import { CookieConsent } from "@/components/CookieConsent"
+import { AuthGate } from "@/components/AuthGate"
+import { AuthProvider } from "@/lib/auth"
+import { Login } from "@/pages/Login"
+import { Account } from "@/pages/Account"
+import { ResetPassword } from "@/pages/ResetPassword"
 import { Home } from "@/pages/Home"
 import { Blog } from "@/pages/Blog"
 import { Learning } from "@/pages/Learning"
@@ -73,6 +78,7 @@ const BlogStudio = lazy(() => import("@/pages/BlogStudio").then((m) => ({ defaul
 function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <AuthProvider>
       <ConsultationProvider>
       <div className="min-h-screen bg-bento-canvas">
         <ScrollToHash />
@@ -80,6 +86,7 @@ function App() {
           <Navbar />
         </div>
         <main>
+          <AuthGate>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/blog" element={<Blog />} />
@@ -361,7 +368,11 @@ function App() {
             <Route path="/faq" element={<FAQ />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/account" element={<Account />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
           </Routes>
+          </AuthGate>
         </main>
         <div className="contents print:hidden">
           <Footer />
@@ -369,6 +380,7 @@ function App() {
         </div>
       </div>
       </ConsultationProvider>
+      </AuthProvider>
     </BrowserRouter>
   )
 }

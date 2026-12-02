@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useAuth } from "@/lib/useAuth"
 import { Link } from "react-router-dom"
 import { ArrowLeft, Lock, Printer } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -34,7 +35,12 @@ export function CourseCertificate({
   const [modulesDone] = useState(() => allModulesCompleted(courseSlug, totalModules))
   const [result] = useState(() => getExamResult(courseSlug))
   const completedAt = modulesDone && result?.passed ? result.takenAt : null
-  const [name, setName] = useState(getLearnerName)
+  const auth = useAuth()
+  // With learner accounts on, the certificate always uses the name saved in the
+  // learner's profile. Without them, the learner types it here.
+  const profileName = auth.enabled ? (auth.profile?.fullName ?? "") : null
+  const [typedName, setName] = useState(getLearnerName)
+  const name = profileName ?? typedName
 
   const updateName = (value: string) => {
     setName(value)
@@ -82,6 +88,14 @@ export function CourseCertificate({
           ) : (
             <>
               <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end print:hidden">
+                {profileName !== null ? (
+                  <div className="flex-1 text-sm font-medium text-brand-heading">
+                    Name on the certificate
+                    <p className="mt-1.5 rounded-lg border border-gray-200 bg-brand-bg px-3 py-2.5 text-sm font-semibold">
+                      {profileName || "—"}
+                    </p>
+                  </div>
+                ) : (
                 <label className="flex-1 text-sm font-medium text-brand-heading">
                   Name to show on the certificate
                   <input
@@ -93,13 +107,24 @@ export function CourseCertificate({
                     className="mt-1.5 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-brand-heading outline-none focus:border-brand-green"
                   />
                 </label>
+                )}
                 <Button onClick={() => window.print()} disabled={!name.trim()}>
                   <Printer className="h-4 w-4" />
                   Print or save as PDF
                 </Button>
               </div>
               <p className="-mt-5 mb-8 text-xs text-gray-500 print:hidden">
-                Your name is saved only in this browser. To save a PDF, choose “Save as PDF” in the print dialog.
+                {profileName !== null ? (
+                  <>
+                    This is the name in your account —{" "}
+                    <Link to="/account" className="font-semibold text-brand-green underline">
+                      change it
+                    </Link>
+                    . To save a PDF, choose “Save as PDF” in the print dialog.
+                  </>
+                ) : (
+                  "Your name is saved only in this browser. To save a PDF, choose “Save as PDF” in the print dialog."
+                )}
               </p>
 
               {details ? (
