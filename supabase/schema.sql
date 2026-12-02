@@ -13,6 +13,9 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+-- Newer projects don't expose new tables to the API automatically.
+grant select, insert, update on public.profiles to authenticated;
+
 drop policy if exists "Learners can read their own profile" on public.profiles;
 create policy "Learners can read their own profile"
   on public.profiles for select
