@@ -1369,7 +1369,8 @@ export function BlogStudio() {
                 onChange={(e) => update({ featured: e.target.checked })}
                 className="h-4 w-4 accent-[var(--color-brand-green)]"
               />
-              Make this the featured post at the top of the Blog page
+              Feature this post at the top of the Blog page (only one post is featured — the newest one ticked; the
+              others still appear in the list)
             </label>
           </div>
         </section>

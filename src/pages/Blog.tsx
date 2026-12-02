@@ -90,9 +90,11 @@ export function Blog() {
   const searching = query.trim().length > 0
   const gridRef = useRef<HTMLElement>(null)
 
+  // Only one post is shown as featured: the newest one marked featured. Any
+  // other post marked featured stays in the normal list, so it's never hidden.
   // While searching, the featured post is just another result.
   const featured = searching ? undefined : posts.find((p) => p.featured)
-  const rest = searching ? posts.filter((p) => matches(p, query)) : posts.filter((p) => !p.featured)
+  const rest = searching ? posts.filter((p) => matches(p, query)) : posts.filter((p) => p !== featured)
   const filtered =
     active === "All" ? rest : rest.filter((p) => p.category === active)
 
