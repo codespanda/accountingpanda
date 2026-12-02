@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/useAuth"
 
 const navLinks = [
   { label: "Services", href: "/#services" },
-  { label: "USA, Australia, UAE & India", href: "/#countries" },
+  { label: "We Serve", href: "/#countries" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
 ]
