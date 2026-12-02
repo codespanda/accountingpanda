@@ -435,585 +435,201 @@ export const bookkeepingBasicsLessons: Record<number, LessonPage[]> = {
     },
   ],
   2: [
+    // Module 3 is taught by an introduction and seven lesson videos, then the knowledge check.
     {
-      title: "Module 3 — Accounts, Debits and Credits",
-      blocks: [
-        { type: "h3", text: "Module Overview" },
-        {
-          type: "p",
-          text: "In Module 2 you learned that every transaction affects assets, liabilities or owner's equity — and that the accounting equation always stays in balance.",
-        },
-        {
-          type: "p",
-          text: "In this module you'll learn how bookkeepers actually record those changes: in accounts, organized in a chart of accounts, using debits and credits.",
-        },
-        { type: "h3", text: "By the End of This Module" },
-        { type: "p", text: "You'll be able to:" },
-        {
-          type: "list",
-          items: [
-            "Explain what an account is",
-            "Describe the purpose of a chart of accounts",
-            "Name the five account types and give examples of each",
-            "Separate personal expenses from business expenses",
-            "Create a simple chart of accounts",
-            "Apply the debit and credit rules",
-            "State the normal balance of each account type",
-            "Record transactions in T-accounts using double-entry",
-          ],
-        },
-      ],
+      title: "Introduction — Accounting Principles and Concepts",
+      blocks: [{ type: "video", src: "videos/bookkeeping-basics/m3-intro.mp4", title: "Module 3 introduction: Accounting Principles and Concepts" }],
     },
     {
-      title: "What Is an Account?",
-      blocks: [
-        { type: "h3", text: "Definition" },
-        {
-          type: "p",
-          text: "An account is a record that collects all the increases and decreases for one specific item — such as Cash, Rent Expense or Sales Revenue.",
-        },
-        {
-          type: "p",
-          text: "Instead of keeping one long list of transactions, bookkeeping sorts every transaction into accounts. This makes it easy to see the balance of each item at any time.",
-        },
-        { type: "h3", text: "Example" },
-        {
-          type: "p",
-          text: "ABC Design Services (from Module 1) paid rent, internet and advertising in September. Each cost goes to its own account:",
-        },
-        {
-          type: "table",
-          headers: ["Account", "September activity", "Balance"],
-          rows: [
-            ["Rent Expense", "Rent paid $15,000", "$15,000"],
-            ["Internet Expense", "Internet paid $2,000", "$2,000"],
-            ["Advertising Expense", "Advertising paid $5,000", "$5,000"],
-          ],
-        },
-        {
-          type: "note",
-          text: "Every account has a name, a type and usually a number. Together, all the accounts make up the general ledger.",
-        },
-      ],
+      title: "Lesson 1 — Introduction to Accounting Principles",
+      blocks: [{ type: "video", src: "videos/bookkeeping-basics/m3-lesson-1.mp4", title: "Module 3, Lesson 1: Introduction to Accounting Principles" }],
     },
     {
-      title: "The Chart of Accounts",
-      blocks: [
-        { type: "h3", text: "Definition" },
-        {
-          type: "p",
-          text: "A chart of accounts is the complete list of all the accounts a business uses, organized by type and usually numbered.",
-        },
-        { type: "h3", text: "Why It Matters" },
-        {
-          type: "list",
-          items: [
-            "Every transaction must be recorded in an account on the chart.",
-            "Consistent accounts make reports reliable and comparable month to month.",
-            "Numbering keeps related accounts together and easy to find.",
-            "Financial statements are built from the chart's account balances.",
-          ],
-        },
-        { type: "h3", text: "A Common Numbering System" },
-        {
-          type: "table",
-          headers: ["Number range", "Account type"],
-          rows: [
-            ["1000–1999", "Assets"],
-            ["2000–2999", "Liabilities"],
-            ["3000–3999", "Owner's Equity"],
-            ["4000–4999", "Revenue"],
-            ["5000–6999", "Expenses"],
-          ],
-        },
-        {
-          type: "note",
-          text: "There is no single required numbering system. What matters is that it's logical and used consistently.",
-        },
-      ],
+      title: "Lesson 2 — The Business Entity Concept",
+      blocks: [{ type: "video", src: "videos/bookkeeping-basics/m3-lesson-2.mp4", title: "Module 3, Lesson 2: The Business Entity Concept" }],
     },
     {
-      title: "The Five Account Types",
-      blocks: [
-        { type: "p", text: "Every account belongs to one of five types:" },
-        {
-          type: "table",
-          headers: ["Type", "What it records", "Appears on"],
-          rows: [
-            ["Assets", "What the business owns or is owed", "Balance sheet"],
-            ["Liabilities", "What the business owes others", "Balance sheet"],
-            ["Owner's Equity", "The owner's stake in the business", "Balance sheet"],
-            ["Revenue", "Income earned from selling goods or services", "Income statement"],
-            ["Expenses", "Costs of running the business", "Income statement"],
-          ],
-        },
-        {
-          type: "note",
-          text: "The first three come straight from the accounting equation (Assets = Liabilities + Owner's Equity). Revenue and expenses explain how equity changes through profit or loss.",
-        },
-      ],
+      title: "Lesson 3 — The Going Concern Concept",
+      blocks: [{ type: "video", src: "videos/bookkeeping-basics/m3-lesson-3.mp4", title: "Module 3, Lesson 3: The Going Concern Concept" }],
     },
     {
-      title: "Asset Accounts",
-      blocks: [
-        {
-          type: "term",
-          term: "Asset accounts",
-          definition: "Track resources the business owns or controls that have value.",
-          examples: [
-            "1000 Cash / Bank",
-            "1100 Accounts Receivable — money customers owe",
-            "1200 Inventory — goods held for sale",
-            "1300 Prepaid Expenses — costs paid in advance",
-            "1500 Equipment",
-            "1600 Furniture and Fixtures",
-            "1700 Vehicles",
-          ],
-        },
-        {
-          type: "p",
-          text: "Current assets (cash, receivables, inventory, prepayments) are usually listed first, followed by fixed assets (equipment, furniture, vehicles), as you learned in Module 2.",
-        },
-      ],
+      title: "Lesson 4 — The Money Measurement Concept",
+      blocks: [{ type: "video", src: "videos/bookkeeping-basics/m3-lesson-4.mp4", title: "Module 3, Lesson 4: The Money Measurement Concept" }],
     },
     {
-      title: "Liability Accounts",
-      blocks: [
-        {
-          type: "term",
-          term: "Liability accounts",
-          definition: "Track amounts the business owes to others.",
-          examples: [
-            "2000 Accounts Payable — money owed to suppliers",
-            "2100 Wages Payable — wages earned by staff but not yet paid",
-            "2200 Sales Tax Payable — tax collected for the government",
-            "2300 Credit Card Payable",
-            "2500 Bank Loan Payable",
-          ],
-        },
-        {
-          type: "p",
-          text: "As with assets, current liabilities (due within a year) are usually listed before long-term liabilities such as multi-year loans.",
-        },
-      ],
+      title: "Lesson 5 — The Accounting Period Concept",
+      blocks: [{ type: "video", src: "videos/bookkeeping-basics/m3-lesson-5.mp4", title: "Module 3, Lesson 5: The Accounting Period Concept" }],
     },
     {
-      title: "Equity Accounts",
-      blocks: [
-        {
-          type: "term",
-          term: "Equity accounts",
-          definition: "Track the owner's investment in, and withdrawals from, the business, plus profits kept in the business.",
-          examples: [
-            "3000 Owner's Capital — money and assets the owner puts in",
-            "3100 Owner's Drawings — money the owner takes out for personal use",
-            "3200 Retained Earnings — past profits kept in the business",
-          ],
-        },
-        {
-          type: "note",
-          text: "Drawings reduce equity. They are not a business expense, because they don't help the business earn revenue.",
-        },
-      ],
+      title: "Lesson 6 — The Accrual and Matching Concepts",
+      blocks: [{ type: "video", src: "videos/bookkeeping-basics/m3-lesson-6.mp4", title: "Module 3, Lesson 6: The Accrual and Matching Concepts" }],
     },
     {
-      title: "Revenue Accounts",
-      blocks: [
-        {
-          type: "term",
-          term: "Revenue accounts",
-          definition: "Track income the business earns from its normal activities.",
-          examples: [
-            "4000 Sales Revenue — selling goods",
-            "4100 Service Revenue — e.g. design fees",
-            "4200 Interest Income",
-            "4300 Other Income",
-          ],
-        },
-        {
-          type: "p",
-          text: "Revenue is recorded when it is earned — when the goods are delivered or the service is performed — even if the customer pays later.",
-        },
-        { type: "h3", text: "Example" },
-        {
-          type: "p",
-          text: "ABC Design Services issued a $25,000 invoice in September. That $25,000 is Service Revenue for September, even though the customer paid on September 15.",
-        },
-      ],
-    },
-    {
-      title: "Expense Accounts",
-      blocks: [
-        {
-          type: "term",
-          term: "Expense accounts",
-          definition: "Track the costs of running the business to earn revenue.",
-          examples: [
-            "5000 Cost of Goods Sold",
-            "6000 Rent Expense",
-            "6100 Wages Expense",
-            "6200 Utilities Expense",
-            "6300 Internet and Phone Expense",
-            "6400 Advertising Expense",
-            "6500 Office Supplies Expense",
-          ],
-        },
-        {
-          type: "note",
-          text: "Buying equipment is not an expense — it's an asset, because the business will use it for years. Paying rent is an expense, because the benefit is used up in the period.",
-        },
-      ],
-    },
-    {
-      title: "Personal vs. Business Expenses",
-      blocks: [
-        {
-          type: "p",
-          text: "Only costs incurred to run the business are business expenses. Personal costs must be kept out of the business's expense accounts.",
-        },
-        {
-          type: "table",
-          headers: ["Payment from the business account", "How to record it"],
-          rows: [
-            ["Office rent", "Rent Expense (business)"],
-            ["Owner's family groceries", "Owner's Drawings (personal)"],
-            ["Business internet", "Internet Expense (business)"],
-            ["Owner's personal phone bill", "Owner's Drawings (personal)"],
-            ["Fuel for the delivery van", "Vehicle Expense (business)"],
-          ],
-        },
-        { type: "h3", text: "Why It Matters" },
-        {
-          type: "list",
-          items: [
-            "Mixing personal costs into expenses understates profit.",
-            "It can lead to incorrect tax returns.",
-            "It makes the financial statements unreliable.",
-          ],
-        },
-        {
-          type: "note",
-          text: "Best practice: keep a separate business bank account and card, and record any personal spending from them as drawings.",
-        },
-      ],
-    },
-    {
-      title: "Creating a Simple Chart of Accounts",
-      blocks: [
-        {
-          type: "p",
-          text: "Here is a simple chart of accounts for ABC Design Services, a small graphic design business:",
-        },
-        {
-          type: "table",
-          headers: ["Number", "Account", "Type"],
-          rows: [
-            ["1000", "Cash", "Asset"],
-            ["1100", "Accounts Receivable", "Asset"],
-            ["1500", "Computer Equipment", "Asset"],
-            ["2000", "Accounts Payable", "Liability"],
-            ["3000", "Owner's Capital", "Equity"],
-            ["3100", "Owner's Drawings", "Equity"],
-            ["4100", "Design Revenue", "Revenue"],
-            ["6000", "Rent Expense", "Expense"],
-            ["6300", "Internet Expense", "Expense"],
-            ["6400", "Advertising Expense", "Expense"],
-          ],
-        },
-        { type: "h3", text: "Steps to Build One" },
-        {
-          type: "steps",
-          items: [
-            { title: "List what the business owns", body: "These become asset accounts." },
-            { title: "List what the business owes", body: "These become liability accounts." },
-            { title: "Add the owner's accounts", body: "Capital and drawings." },
-            { title: "List how the business earns money", body: "These become revenue accounts." },
-            { title: "List regular costs", body: "These become expense accounts." },
-            { title: "Number them by type", body: "Leave gaps so new accounts can be added later." },
-          ],
-        },
-      ],
-    },
-    {
-      title: "Debits and Credits",
-      blocks: [
-        { type: "h3", text: "Definition" },
-        {
-          type: "p",
-          text: "Every account has two sides. The left side is called the debit side, and the right side is called the credit side.",
-        },
-        {
-          type: "list",
-          items: [
-            "Debit (Dr) = left side of an account",
-            "Credit (Cr) = right side of an account",
-          ],
-        },
-        {
-          type: "note",
-          text: "Debit and credit do not mean good or bad, or plus or minus. Whether a debit increases or decreases an account depends on the account type.",
-        },
-        { type: "h3", text: "The Golden Rule" },
-        {
-          type: "p",
-          text: "In every transaction, total debits must equal total credits. This keeps the accounting equation in balance.",
-        },
-      ],
-    },
-    {
-      title: "The Debit and Credit Rules",
-      blocks: [
-        {
-          type: "table",
-          headers: ["Account type", "Increase", "Decrease"],
-          rows: [
-            ["Assets", "Debit", "Credit"],
-            ["Expenses", "Debit", "Credit"],
-            ["Owner's Drawings", "Debit", "Credit"],
-            ["Liabilities", "Credit", "Debit"],
-            ["Owner's Equity (Capital)", "Credit", "Debit"],
-            ["Revenue", "Credit", "Debit"],
-          ],
-        },
-        {
-          type: "term",
-          term: "Memory aid — DEAD CLIC",
-          definition: "Debits increase Expenses, Assets and Drawings. Credits increase Liabilities, Income (revenue) and Capital.",
-        },
-        { type: "h3", text: "Example" },
-        {
-          type: "p",
-          text: "ABC Design Services pays $15,000 rent in cash. Rent Expense increases (debit $15,000). Cash, an asset, decreases (credit $15,000).",
-        },
-      ],
-    },
-    {
-      title: "Normal Balances",
-      blocks: [
-        {
-          type: "p",
-          text: "An account's normal balance is the side on which it increases — and therefore the side where its balance usually sits.",
-        },
-        {
-          type: "table",
-          headers: ["Account type", "Normal balance"],
-          rows: [
-            ["Assets", "Debit"],
-            ["Expenses", "Debit"],
-            ["Owner's Drawings", "Debit"],
-            ["Liabilities", "Credit"],
-            ["Owner's Capital", "Credit"],
-            ["Revenue", "Credit"],
-          ],
-        },
-        {
-          type: "note",
-          text: "If an account shows a balance on the opposite side — for example, Cash with a credit balance — check for an error, such as a payment recorded twice.",
-        },
-      ],
-    },
-    {
-      title: "T-Accounts",
-      blocks: [
-        {
-          type: "p",
-          text: "A T-account is a simple picture of an account, shaped like the letter T. The account name goes on top, debits on the left and credits on the right.",
-        },
-        {
-          type: "ascii",
-          text: "              Cash\n     Debit (Dr)  |  Credit (Cr)\n   --------------+--------------\n      100,000    |    15,000\n       25,000    |    40,000\n                 |     2,000\n                 |     5,000\n   --------------+--------------\n Total 125,000   |    62,000\n Balance 63,000 Dr",
-        },
-        { type: "h3", text: "Finding the Balance" },
-        {
-          type: "steps",
-          items: [
-            { title: "Add the debit side", body: "$100,000 + $25,000 = $125,000" },
-            { title: "Add the credit side", body: "$15,000 + $40,000 + $2,000 + $5,000 = $62,000" },
-            { title: "Subtract the smaller total from the larger", body: "$125,000 − $62,000 = $63,000" },
-            { title: "Put the balance on the larger side", body: "A $63,000 debit balance — normal for Cash." },
-          ],
-        },
-      ],
-    },
-    {
-      title: "Double-Entry in Action",
-      blocks: [
-        {
-          type: "p",
-          text: "Here are all of ABC Design Services' September transactions from Module 1, recorded with debits and credits:",
-        },
-        {
-          type: "table",
-          headers: ["Date", "Transaction", "Debit", "Credit", "Amount"],
-          rows: [
-            ["Sept 1", "Owner invests cash", "Cash", "Owner's Capital", "$100,000"],
-            ["Sept 2", "Office rent paid", "Rent Expense", "Cash", "$15,000"],
-            ["Sept 4", "Computer purchased", "Computer Equipment", "Cash", "$40,000"],
-            ["Sept 8", "Customer invoice issued", "Accounts Receivable", "Design Revenue", "$25,000"],
-            ["Sept 15", "Customer pays", "Cash", "Accounts Receivable", "$25,000"],
-            ["Sept 20", "Internet expense paid", "Internet Expense", "Cash", "$2,000"],
-            ["Sept 25", "Advertising expense paid", "Advertising Expense", "Cash", "$5,000"],
-          ],
-        },
-        {
-          type: "note",
-          text: "Each line has one debit and one credit of the same amount, so total debits ($212,000) equal total credits ($212,000).",
-        },
-        {
-          type: "p",
-          text: "The Cash T-account on the previous screen comes from the four Cash credits and two Cash debits in this table.",
-        },
-      ],
-    },
-    {
-      title: "Common Mistakes",
-      blocks: [
-        {
-          type: "steps",
-          items: [
-            { title: "Thinking debit means “increase”", body: "A debit increases assets and expenses but decreases liabilities, equity and revenue." },
-            { title: "Recording only one side", body: "Every transaction needs a debit and a credit of equal value." },
-            { title: "Treating an asset purchase as an expense", body: "A $40,000 computer is an asset, not an expense." },
-            { title: "Recording personal spending as a business expense", body: "Personal costs are owner's drawings." },
-            { title: "Putting the balance on the wrong side", body: "The balance goes on the side with the larger total." },
-            { title: "Creating duplicate accounts", body: "“Phone” and “Telephone” split the same costs and confuse reports." },
-          ],
-        },
-      ],
-    },
-    {
-      title: "Practical Activity",
-      blocks: [
-        { type: "h3", text: "Scenario" },
-        {
-          type: "p",
-          text: "You are the bookkeeper for Bright Solutions (from Module 1). The owner started the business with $50,000 cash. During the month:",
-        },
-        {
-          type: "list",
-          items: [
-            "1. Owner invests an additional $25,000.",
-            "2. Business pays $10,000 office rent.",
-            "3. Business purchases a laptop for $35,000.",
-            "4. Business earns $20,000 from a customer, paid in cash.",
-            "5. Business pays $3,000 for internet and utilities.",
-            "6. Business receives another $15,000 from a customer.",
-          ],
-        },
-        { type: "h3", text: "Your Tasks" },
-        {
-          type: "list",
-          items: [
-            "Name the account debited and the account credited for each transaction.",
-            "Classify each account by type.",
-            "Draw the Cash T-account and find its balance.",
-          ],
-        },
-        { type: "h3", text: "Answer" },
-        {
-          type: "table",
-          headers: ["#", "Debit", "Credit", "Amount"],
-          rows: [
-            ["1", "Cash (asset)", "Owner's Capital (equity)", "$25,000"],
-            ["2", "Rent Expense (expense)", "Cash (asset)", "$10,000"],
-            ["3", "Equipment (asset)", "Cash (asset)", "$35,000"],
-            ["4", "Cash (asset)", "Service Revenue (revenue)", "$20,000"],
-            ["5", "Utilities Expense (expense)", "Cash (asset)", "$3,000"],
-            ["6", "Cash (asset)", "Service Revenue (revenue)", "$15,000"],
-          ],
-        },
-        {
-          type: "p",
-          text: "Cash: debits $50,000 + $25,000 + $20,000 + $15,000 = $110,000; credits $10,000 + $35,000 + $3,000 = $48,000. Balance: $62,000 debit — the same ending cash you found in Module 1.",
-        },
-      ],
-    },
-    {
-      title: "Quick Test",
-      blocks: [
-        {
-          type: "quiz",
-          question: "The business buys a $40,000 computer for cash. Which account is debited?",
-          options: ["A. Cash", "B. Computer Equipment", "C. Rent Expense", "D. Owner's Capital"],
-          answer: "B",
-        },
-      ],
+      title: "Lesson 7 — Consistency, Prudence and Materiality",
+      blocks: [{ type: "video", src: "videos/bookkeeping-basics/m3-lesson-7.mp4", title: "Module 3, Lesson 7: Consistency, Prudence and Materiality" }],
     },
     {
       title: "Knowledge Check",
       blocks: [
         {
           type: "p",
-          text: "Answer all 5 questions, then check your score. You'll need at least 80% to move on — if you don't make it, you can retry.",
+          text: "Answer all 15 questions, then check your score. You'll need at least 80% to move on — if you don't make it, you can retry.",
         },
         {
           type: "knowledge-check",
           passPct: 80,
           questions: [
             {
-              question: "What is a chart of accounts?",
+              question: "Accounting principles help businesses recognise, measure, record and present transactions. What does \"measure\" mean?",
               options: [
-                "A. A graph of monthly sales",
-                "B. The complete list of all the accounts a business uses",
-                "C. A bank statement",
-                "D. A list of customers",
+                "A. Deciding whether a transaction should be recorded",
+                "B. Deciding the amount at which a transaction is recorded",
+                "C. Entering the transaction in the journal and ledger",
+                "D. Showing the transaction in the financial statements",
               ],
               answer: "B",
             },
             {
-              question: "Which side of an account is the debit side?",
-              options: ["A. The right side", "B. The left side", "C. The top", "D. The bottom"],
-              answer: "B",
-            },
-            {
-              question: "Using DEAD CLIC, which accounts increase with a credit?",
+              question: "Which body issues IFRS Accounting Standards?",
               options: [
-                "A. Expenses, Assets and Drawings",
-                "B. Liabilities, Income and Capital",
-                "C. Only Cash",
-                "D. Only Expenses",
+                "A. ICAI",
+                "B. The tax authorities",
+                "C. The IASB (International Accounting Standards Board)",
+                "D. Each business's own owner",
               ],
-              answer: "B",
-            },
-            {
-              question: "The owner pays a personal phone bill from the business account. How is it recorded?",
-              options: ["A. Internet and Phone Expense", "B. Owner's Drawings", "C. Revenue", "D. Accounts Payable"],
-              answer: "B",
-            },
-            {
-              question: "Cash has debits of $125,000 and credits of $62,000. What is the balance?",
-              options: ["A. $63,000 credit", "B. $187,000 debit", "C. $63,000 debit", "D. $62,000 debit"],
               answer: "C",
             },
+            {
+              question: "The owner buys a television for their home for ₹10,000 using personal savings. What is recorded in the business books?",
+              options: [
+                "A. Nothing — it isn't a business transaction",
+                "B. Drawings of ₹10,000",
+                "C. Furniture of ₹10,000",
+                "D. An expense of ₹10,000",
+              ],
+              answer: "A",
+            },
+            {
+              question: "The owner pays ₹20,000 of business rent from a personal bank account. What is the illustrative journal entry?",
+              options: [
+                "A. Debit Drawings ₹20,000, credit Bank ₹20,000",
+                "B. No entry, because the business paid nothing",
+                "C. Debit Capital ₹20,000, credit Rent Expense ₹20,000",
+                "D. Debit Rent Expense ₹20,000, credit Capital ₹20,000",
+              ],
+              answer: "D",
+            },
+            {
+              question: "Furniture costing ₹1,00,000 is expected to last five years, and its cost is spread equally. How much of the cost does each year carry?",
+              options: [
+                "A. ₹1,00,000",
+                "B. ₹20,000",
+                "C. ₹10,000",
+                "D. ₹50,000",
+              ],
+              answer: "B",
+            },
+            {
+              question: "Which of these is a warning sign that the going concern assumption may need careful review?",
+              options: [
+                "A. Opening a second shop",
+                "B. Hiring a new bookkeeper",
+                "C. Repeated losses and difficulty paying suppliers and lenders on time",
+                "D. Buying new computers",
+              ],
+              answer: "C",
+            },
+            {
+              question: "Which of these can be recorded directly as a monetary transaction?",
+              options: [
+                "A. Payment of rent of ₹15,000",
+                "B. Employee loyalty",
+                "C. Staff motivation",
+                "D. Excellent management skills",
+              ],
+              answer: "A",
+            },
+            {
+              question: "A business has computer equipment of ₹1,00,000, furniture of ₹30,000, cash of ₹50,000 and experienced employees. What total is recorded as financial resources?",
+              options: [
+                "A. ₹1,30,000",
+                "B. ₹1,50,000",
+                "C. ₹2,00,000",
+                "D. ₹1,80,000",
+              ],
+              answer: "D",
+            },
+            {
+              question: "When does the Australian financial year generally run?",
+              options: [
+                "A. 1 April to 31 March",
+                "B. 1 July to 30 June",
+                "C. 1 January to 31 December",
+                "D. 1 October to 30 September",
+              ],
+              answer: "B",
+            },
+            {
+              question: "What is the cut-off in accounting?",
+              options: [
+                "A. The last day of the accounting period — later transactions belong to the next period",
+                "B. The date the owner withdraws cash",
+                "C. The date a customer pays an invoice",
+                "D. The date the tax return is filed",
+              ],
+              answer: "A",
+            },
+            {
+              question: "A business repairs a laptop for ₹10,000 in October, and the customer pays in November. What is recorded in October?",
+              options: [
+                "A. Nothing until the cash arrives",
+                "B. Debit Bank ₹10,000, credit Service Revenue ₹10,000",
+                "C. Debit Accounts Receivable ₹10,000, credit Service Revenue ₹10,000",
+                "D. Debit Service Revenue ₹10,000, credit Accounts Receivable ₹10,000",
+              ],
+              answer: "C",
+            },
+            {
+              question: "A shop buys a laptop for ₹40,000 and sells it for ₹50,000 in the same period. Under the matching concept, what is the gross profit?",
+              options: [
+                "A. ₹50,000",
+                "B. ₹90,000",
+                "C. ₹40,000",
+                "D. ₹10,000",
+              ],
+              answer: "D",
+            },
+            {
+              question: "Customer balances are ₹1,00,000 and management expects ₹5,000 not to be collected. At what amount may receivables be shown after the allowance?",
+              options: [
+                "A. ₹95,000",
+                "B. ₹1,00,000",
+                "C. ₹1,05,000",
+                "D. ₹5,000",
+              ],
+              answer: "A",
+            },
+            {
+              question: "A business keeps using the straight-line depreciation method every year. Which concept is it following?",
+              options: [
+                "A. Prudence",
+                "B. Materiality",
+                "C. Consistency",
+                "D. Money measurement",
+              ],
+              answer: "C",
+            },
+            {
+              question: "For a small shop with sales of ₹5 lakh, how is a ₹50,000 accounting error best described?",
+              options: [
+                "A. Immaterial, because errors under ₹1 lakh never matter",
+                "B. Material, because it is large enough to matter to the owner's decisions",
+                "C. Irrelevant, because only cash errors matter",
+                "D. Acceptable, as long as it is consistent",
+              ],
+              answer: "B",
+            },
           ],
-        },
-      ],
-    },
-    {
-      title: "Module Summary",
-      blocks: [
-        { type: "p", text: "In this module you learned how transactions are organized and recorded." },
-        { type: "p", text: "You learned:" },
-        {
-          type: "list",
-          items: [
-            "What an account is",
-            "What a chart of accounts is and how it's numbered",
-            "The five account types: assets, liabilities, equity, revenue and expenses",
-            "Examples of each type of account",
-            "How to separate personal and business expenses",
-            "How to create a simple chart of accounts",
-            "What debits and credits are",
-            "The debit and credit rules (DEAD CLIC)",
-            "Normal balances",
-            "How to use T-accounts",
-            "How double-entry records every transaction",
-          ],
-        },
-        { type: "h3", text: "Key Concept to Remember" },
-        {
-          type: "note",
-          text: "Every transaction is recorded with equal debits and credits. That's what keeps the books — and the accounting equation — in balance.",
         },
       ],
     },

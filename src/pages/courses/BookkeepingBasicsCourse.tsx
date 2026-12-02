@@ -40,18 +40,19 @@ export const bookkeepingBasicsModules: CourseModule[] = [
     ],
   },
   {
-    title: "Module 3 — Accounts, Debits and Credits",
+    title: "Module 3 — Accounting Principles and Concepts",
     sections: [
       {
         items: [
-          "Chart of accounts",
-          "Account types — assets, liabilities, equity, revenue and expenses",
-          "Personal vs. business expenses",
-          "Creating a simple chart of accounts",
-          "What debits and credits are",
-          "Debit and credit rules",
-          "Normal balances",
-          "T-accounts and double-entry bookkeeping",
+          "Introduction",
+          "Lesson 1 — Introduction to Accounting Principles",
+          "Lesson 2 — The Business Entity Concept",
+          "Lesson 3 — The Going Concern Concept",
+          "Lesson 4 — The Money Measurement Concept",
+          "Lesson 5 — The Accounting Period Concept",
+          "Lesson 6 — The Accrual and Matching Concepts",
+          "Lesson 7 — Consistency, Prudence and Materiality",
+          "Knowledge check",
         ],
       },
     ],
