@@ -1,3 +1,6 @@
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabaseConfig"
+import { toIssuedCertificate, type CertificateRow, type IssuedCertificate } from "@/lib/useAuth"
+
 // Shareable certificate links. The site has no server-side learner records,
 // so a shared link carries the certificate details itself (base64url JSON in
 // the `d` query parameter) and the public page renders them.
@@ -98,3 +101,27 @@ export function certificateShareUrl(details: CertificateDetails) {
 
 export const formatCertificateDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+
+// ---------------------------------------------------------------------------
+// Issued certificates (learner accounts on): each has a unique number stored
+// in Supabase, and anyone with the link can check it against our records.
+// ---------------------------------------------------------------------------
+
+/** Public link that verifies an issued certificate by its number. */
+export function certificateVerifyUrl(certNo: string) {
+  const base = `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, "")}`
+  return `${base}/certificate/?id=${encodeURIComponent(certNo)}`
+}
+
+/** Looks a certificate number up in our records; null if there's no such certificate. */
+export async function verifyCertificate(certNo: string): Promise<IssuedCertificate | null> {
+  if (!/^AP-\d{4}-[A-Z0-9]{8}$/i.test(certNo.trim())) return null
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/verify_certificate`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_cert_no: certNo.trim() }),
+  })
+  if (!res.ok) throw new Error("We couldn't reach our certificate records. Please try again in a moment.")
+  const rows = (await res.json()) as CertificateRow[]
+  return rows[0] ? toIssuedCertificate(rows[0]) : null
+}

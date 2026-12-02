@@ -1,13 +1,14 @@
 import { useState } from "react"
 import { Briefcase, Check, Link2, Mail, Share2, UserPlus } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { certificateId, certificateShareUrl, type CertificateDetails } from "@/lib/certificateLink"
+import { certificateId, certificateShareUrl, certificateVerifyUrl, type CertificateDetails } from "@/lib/certificateLink"
 
 /** Copy-link and share options for a completed certificate. */
-export function CertificateShare({ details }: { details: CertificateDetails }) {
+export function CertificateShare({ details, certNo }: { details: CertificateDetails; certNo?: string }) {
   const [copied, setCopied] = useState(false)
-  const url = certificateShareUrl(details)
-  const id = certificateId(details)
+  // An issued certificate shares a verification link with its unique number.
+  const url = certNo ? certificateVerifyUrl(certNo) : certificateShareUrl(details)
+  const id = certNo ?? certificateId(details)
   const text = `I've completed ${details.courseTitle} on AccountingPanda, with a final test score of ${details.scorePct}%.`
   const issued = new Date(details.completedAt)
   const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function"
@@ -88,7 +89,9 @@ export function CertificateShare({ details }: { details: CertificateDetails }) {
         </Button>
       </div>
       <p className="mt-3 text-xs text-gray-500">
-        Anyone with the link can see your name, the course, your final test score and the completion date.
+        {certNo
+          ? `Anyone with the link or certificate number ${certNo} can check it against our records and see your name, the course, your final test score and the completion date.`
+          : "Anyone with the link can see your name, the course, your final test score and the completion date."}
       </p>
     </div>
   )

@@ -23,6 +23,7 @@ export function Login() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [confirm, setConfirm] = useState("")
+  const [agreed, setAgreed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -52,6 +53,7 @@ export function Login() {
     if (mode === "signup") {
       if (password.length < MIN_PASSWORD) return setError(`Use a password of at least ${MIN_PASSWORD} characters.`)
       if (password !== confirm) return setError("The two passwords don't match.")
+      if (!agreed) return setError("Please confirm you're 18 or older and agree to how we use your details.")
     }
     setBusy(true)
     try {
@@ -164,6 +166,49 @@ export function Login() {
                 </label>
               )}
 
+              {mode === "signup" && (
+                <div className="rounded-xl border border-gray-200 bg-brand-bg px-3.5 py-3 text-xs leading-relaxed text-gray-600">
+                  <p className="font-semibold text-brand-heading">How we use your details</p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4">
+                    <li>
+                      <span className="font-medium text-brand-heading">Email and password:</span> to create your account, sign
+                      you in and send account emails (confirmation and password reset). Your password is stored only in
+                      encrypted (hashed) form.
+                    </li>
+                    <li>
+                      <span className="font-medium text-brand-heading">Full name</span> (added next): printed on your
+                      certificates.
+                    </li>
+                    <li>
+                      <span className="font-medium text-brand-heading">Certificates you earn:</span> your name, the course,
+                      score and dates, kept so anyone you share the certificate number with can verify it.
+                    </li>
+                  </ul>
+                  <p className="mt-1.5">
+                    Stored with our provider Supabase. Course progress stays in your browser. You can see your data, correct
+                    your name or delete your account any time from My account, which withdraws your consent. Questions or
+                    grievances: contact@accountingpanda.com. You can also complain to the Data Protection Board of India.
+                    Details in our{" "}
+                    <Link to="/privacy-policy" target="_blank" className="font-semibold text-brand-green underline">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                </div>
+              )}
+
+              {mode === "signup" && (
+                <label className="flex items-start gap-2.5 text-sm text-brand-heading">
+                  <input
+                    type="checkbox"
+                    checked={agreed}
+                    onChange={(e) => setAgreed(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-brand-green"
+                  />
+                  <span>I'm 18 or older and I agree to AccountingPanda using my details as described above.</span>
+                </label>
+              )}
+
               {error && (
                 <p className="flex items-start gap-2 rounded-xl bg-red-50 px-3.5 py-2.5 text-sm text-red-800" role="alert">
                   <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
@@ -171,7 +216,7 @@ export function Login() {
                 </p>
               )}
 
-              <Button type="submit" className="w-full" disabled={busy || loading}>
+              <Button type="submit" className="w-full" disabled={busy || loading || (mode === "signup" && !agreed)}>
                 {busy ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : mode === "signup" ? (

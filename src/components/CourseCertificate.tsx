@@ -1,12 +1,12 @@
-import { useState } from "react"
-import { useAuth } from "@/lib/useAuth"
+import { useEffect, useState } from "react"
+import { useAuth, type IssuedCertificate } from "@/lib/useAuth"
 import { Link } from "react-router-dom"
-import { ArrowLeft, Lock, Printer } from "lucide-react"
+import { ArrowLeft, BadgeCheck, Loader2, Lock, Printer, RotateCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Seo } from "@/components/Seo"
 import { CertificateCard } from "@/components/CertificateCard"
 import { CertificateShare } from "@/components/CertificateShare"
-import { certificateId, formatCertificateDate, type CertificateDetails } from "@/lib/certificateLink"
+import { certificateId, certificateVerifyUrl, formatCertificateDate, type CertificateDetails } from "@/lib/certificateLink"
 import { allModulesCompleted, getExamResult, getLearnerName, setLearnerName } from "@/lib/courseProgress"
 
 /** A printable certificate of completion for a course whose modules are all done. */
@@ -52,6 +52,28 @@ export function CourseCertificate({
     completedAt && result && name.trim()
       ? { name: name.trim(), courseTitle, coursePath, totalModules, scorePct: result.scorePct, completedAt }
       : null
+
+  // With learner accounts on, every completed course gets a certificate with
+  // its own number, recorded in our database so anyone can verify it.
+  const { issueCertificate } = auth
+  const [issued, setIssued] = useState<IssuedCertificate | null>(null)
+  const [issueError, setIssueError] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  const canIssue = auth.enabled && Boolean(details)
+  const scorePct = result?.scorePct
+  useEffect(() => {
+    if (!canIssue || !completedAt || scorePct === undefined) return
+    let cancelled = false
+    setIssueError(null)
+    issueCertificate({ coursePath, courseTitle, totalModules, scorePct, completedAt })
+      .then((c) => !cancelled && setIssued(c))
+      .catch((err: Error) => !cancelled && setIssueError(err.message))
+    return () => {
+      cancelled = true
+    }
+  }, [canIssue, issueCertificate, coursePath, courseTitle, totalModules, scorePct, completedAt, profileName, attempt])
+  const issuing = canIssue && !issued && !issueError
+  const ready = !auth.enabled || Boolean(issued)
 
   return (
     <>
@@ -108,7 +130,7 @@ export function CourseCertificate({
                   />
                 </label>
                 )}
-                <Button onClick={() => window.print()} disabled={!name.trim()}>
+                <Button onClick={() => window.print()} disabled={!name.trim() || !ready}>
                   <Printer className="h-4 w-4" />
                   Print or save as PDF
                 </Button>
@@ -127,9 +149,28 @@ export function CourseCertificate({
                 )}
               </p>
 
-              {details ? (
+              {issuing ? (
+                <p className="mb-8 flex items-center gap-2 text-sm text-gray-500 print:hidden">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Issuing your certificate…
+                </p>
+              ) : issueError ? (
+                <div className="mb-8 flex flex-wrap items-center gap-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 print:hidden" role="alert">
+                  <span className="flex-1">We couldn't issue your certificate: {issueError}</span>
+                  <Button size="sm" variant="outline" onClick={() => setAttempt((n) => n + 1)}>
+                    <RotateCw className="h-4 w-4" />
+                    Try again
+                  </Button>
+                </div>
+              ) : details && ready ? (
                 <div className="mb-8 print:hidden">
-                  <CertificateShare details={details} />
+                  {issued && (
+                    <p className="mb-3 flex items-center gap-2 text-sm font-medium text-bento-forest">
+                      <BadgeCheck className="h-4 w-4" />
+                      Certificate No. {issued.certNo} is recorded and can be verified by anyone with the link.
+                    </p>
+                  )}
+                  <CertificateShare details={details} certNo={issued?.certNo} />
                 </div>
               ) : (
                 <p className="mb-8 text-sm text-gray-500 print:hidden">Enter your name to share or print your certificate.</p>
@@ -141,7 +182,8 @@ export function CourseCertificate({
                 totalModules={totalModules}
                 scorePct={result?.scorePct ?? 0}
                 completedOn={completedOn}
-                certificateId={details ? certificateId(details) : undefined}
+                certificateId={issued ? issued.certNo : details && !auth.enabled ? certificateId(details) : undefined}
+                verifyUrl={issued ? certificateVerifyUrl(issued.certNo) : undefined}
               />
             </>
           )}

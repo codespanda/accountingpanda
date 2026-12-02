@@ -9,6 +9,7 @@ export function CertificateCard({
   scorePct,
   completedOn,
   certificateId,
+  verifyUrl,
 }: {
   name: string
   courseTitle: string
@@ -16,6 +17,8 @@ export function CertificateCard({
   scorePct: number
   completedOn: string
   certificateId?: string
+  /** Where anyone can verify this certificate, printed under its number. */
+  verifyUrl?: string
 }) {
   return (
     <>
@@ -41,7 +44,12 @@ export function CertificateCard({
             {totalModules} modules and a timed final test · Final test score {scorePct}% · Completed on {completedOn}
           </p>
           <p className="mt-10 text-sm font-semibold text-brand-heading">AccountingPanda Learning</p>
-          {certificateId && <p className="mt-1 text-xs text-gray-500">Certificate ID: {certificateId}</p>}
+          {certificateId && <p className="mt-1 text-xs text-gray-500">Certificate No. {certificateId}</p>}
+          {verifyUrl && (
+            <p className="mt-0.5 text-[11px] text-gray-500">
+              Verify at <span className="font-medium text-brand-heading">{verifyUrl.replace(/^https?:\/\//, "")}</span>
+            </p>
+          )}
           <p className="mt-6 max-w-md text-[11px] leading-relaxed text-gray-500">
             This certificate confirms completion of a self-paced online course from AccountingPanda. It is not a
             professional qualification or licence.

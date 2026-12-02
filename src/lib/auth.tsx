@@ -7,7 +7,16 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { AUTH_ENABLED, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabaseConfig"
-import { AuthContext, type AuthState, type AuthUser, type Profile } from "@/lib/useAuth"
+import {
+  AuthContext,
+  CONSENT_VERSION,
+  toIssuedCertificate,
+  type AuthState,
+  type AuthUser,
+  type CertificateRequest,
+  type CertificateRow,
+  type Profile,
+} from "@/lib/useAuth"
 
 type Session = {
   accessToken: string
@@ -206,7 +215,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (email: string, password: string) => {
       const res = await authFetch(`/auth/v1/signup?redirect_to=${encodeURIComponent(siteUrl("/login/"))}`, {
         method: "POST",
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({
+          email,
+          password,
+          // Record of consent (DPDP Act): when, to which notice, and the age declaration.
+          data: { consent_at: new Date().toISOString(), consent_notice: CONSENT_VERSION, age_18_plus: true },
+        }),
       })
       if (!res.ok) throw new Error(await errorMessage(res))
       const body = (await res.json()) as Partial<TokenResponse>
@@ -267,6 +281,50 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [session]
   )
 
+  // A current access token, refreshed first if it's about to expire.
+  const freshSession = useCallback(async () => {
+    if (!session) throw new Error("Please sign in again.")
+    if (session.expiresAt - 30 > Date.now() / 1000) return session
+    const next = await refresh(session)
+    if (!next) throw new Error("Your session has ended. Please sign in again.")
+    return next
+  }, [session, refresh])
+
+  const issueCertificate = useCallback(
+    async (r: CertificateRequest) => {
+      const s = await freshSession()
+      const res = await authFetch("/rest/v1/rpc/issue_certificate", {
+        method: "POST",
+        token: s.accessToken,
+        body: JSON.stringify({
+          p_course_path: r.coursePath,
+          p_course_title: r.courseTitle,
+          p_total_modules: r.totalModules,
+          p_score_pct: Math.round(r.scorePct),
+          p_completed_at: r.completedAt,
+        }),
+      })
+      if (!res.ok) throw new Error(await errorMessage(res))
+      return toIssuedCertificate((await res.json()) as CertificateRow)
+    },
+    [freshSession]
+  )
+
+  const listCertificates = useCallback(async () => {
+    const s = await freshSession()
+    const res = await authFetch("/rest/v1/certificates?select=*&order=issued_at.desc", { token: s.accessToken })
+    if (!res.ok) throw new Error(await errorMessage(res))
+    return ((await res.json()) as CertificateRow[]).map(toIssuedCertificate)
+  }, [freshSession])
+
+  const deleteAccount = useCallback(async () => {
+    const s = await freshSession()
+    const res = await authFetch("/rest/v1/rpc/delete_my_account", { method: "POST", token: s.accessToken, body: "{}" })
+    if (!res.ok) throw new Error(await errorMessage(res))
+    applySession(null)
+    setProfile(null)
+  }, [freshSession, applySession])
+
   const value = useMemo<AuthState>(
     () => ({
       enabled: AUTH_ENABLED,
@@ -281,8 +339,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sendPasswordReset,
       updatePassword,
       saveProfile,
+      issueCertificate,
+      listCertificates,
+      deleteAccount,
     }),
-    [loading, session, profile, recovering, linkError, signIn, signUp, signOut, sendPasswordReset, updatePassword, saveProfile]
+    [
+      loading,
+      session,
+      profile,
+      recovering,
+      linkError,
+      signIn,
+      signUp,
+      signOut,
+      sendPasswordReset,
+      updatePassword,
+      saveProfile,
+      issueCertificate,
+      listCertificates,
+      deleteAccount,
+    ]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -2,8 +2,31 @@
 
 import { createContext, useContext } from "react"
 
+/** Version of the sign-up privacy notice; stored with each account as a record of consent. */
+export const CONSENT_VERSION = "2026-12-02"
+
 export type AuthUser = { id: string; email: string }
 export type Profile = { fullName: string }
+
+/** A certificate issued and stored in the learner's account. */
+export type IssuedCertificate = {
+  certNo: string
+  fullName: string
+  courseTitle: string
+  coursePath: string
+  totalModules: number
+  scorePct: number
+  completedAt: string
+  issuedAt: string
+}
+
+export type CertificateRequest = {
+  coursePath: string
+  courseTitle: string
+  totalModules: number
+  scorePct: number
+  completedAt: string
+}
 
 export type AuthState = {
   /** Login is configured for this site. */
@@ -23,7 +46,36 @@ export type AuthState = {
   sendPasswordReset: (email: string) => Promise<void>
   updatePassword: (password: string) => Promise<void>
   saveProfile: (profile: Profile) => Promise<void>
+  /** Issues (or returns the already-issued) certificate for a completed course. */
+  issueCertificate: (request: CertificateRequest) => Promise<IssuedCertificate>
+  listCertificates: () => Promise<IssuedCertificate[]>
+  /** Permanently deletes the learner's account, name and certificates. */
+  deleteAccount: () => Promise<void>
 }
+
+type CertificateRow = {
+  cert_no: string
+  full_name: string
+  course_title: string
+  course_path: string
+  total_modules: number
+  score_pct: number
+  completed_at: string
+  issued_at: string
+}
+
+export const toIssuedCertificate = (r: CertificateRow): IssuedCertificate => ({
+  certNo: r.cert_no,
+  fullName: r.full_name,
+  courseTitle: r.course_title,
+  coursePath: r.course_path,
+  totalModules: r.total_modules,
+  scorePct: r.score_pct,
+  completedAt: r.completed_at,
+  issuedAt: r.issued_at,
+})
+
+export type { CertificateRow }
 
 export const AuthContext = createContext<AuthState | null>(null)
 
