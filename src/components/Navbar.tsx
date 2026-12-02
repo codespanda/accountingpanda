@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import { ArrowUpRight, Menu, UserRound, X } from "lucide-react"
 import { asset } from "@/lib/asset"
 import { ConsultationLink } from "@/components/ConsultationDialog"
@@ -17,8 +17,11 @@ const AI_INVOICE_URL = "https://ai-invoice.accountingpanda.com/"
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const auth = useAuth()
-  // Learner login link: "Log in" for visitors, the learner's first name once signed in.
-  const account = auth.enabled
+  const { pathname } = useLocation()
+  // Learner login link, shown only in the learning area: "Log in" for
+  // visitors, the learner's first name once signed in.
+  const inLearningArea = /^\/(learning|account)(\/|$)/.test(pathname)
+  const account = auth.enabled && inLearningArea
     ? auth.user
       ? { label: auth.profile?.fullName.split(" ")[0] || "My account", href: "/account" }
       : { label: "Log in", href: "/login" }
