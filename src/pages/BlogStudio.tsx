@@ -416,7 +416,7 @@ function PublishDialog({
               {publish.kind === "scheduled" && publish.publishAt ? (
                 <>
                   “{publish.title}” will go live automatically on {formatDateTime(publish.publishAt)} — usually within
-                  15–30 minutes of that time. Until then it stays hidden from the site.
+                  an hour of that time. Until then it stays hidden from the site.
                 </>
               ) : (
                 <>The site is rebuilding now. “{publish.title}” will be live in about 2–3 minutes.</>
@@ -1097,7 +1097,7 @@ export function BlogStudio() {
               {publish.kind === "scheduled" ? (
                 `“${publish.title}” will go live automatically on ${
                   publish.publishAt ? formatDateTime(publish.publishAt) : "its scheduled time"
-                }, usually within 15–30 minutes of that time`
+                }, usually within an hour of that time`
               ) : publish.kind === "deleted" ? (
                 "It will disappear from the Blog page in about 2–3 minutes"
               ) : (
@@ -1286,7 +1286,7 @@ export function BlogStudio() {
                     />
                     <p className="text-xs leading-relaxed text-gray-500">
                       Time zone: {TIME_ZONE}. The post is saved now but stays hidden, then goes live automatically —
-                      usually within 15–30 minutes of this time. Its images are uploaded straight away.
+                      usually within an hour of this time. Its images are uploaded straight away.
                     </p>
                   </div>
                 )}
