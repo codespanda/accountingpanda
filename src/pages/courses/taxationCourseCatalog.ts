@@ -4,6 +4,9 @@ import { asset } from "@/lib/asset"
 
 const category = { label: "Taxation", href: "/learning/taxation" }
 
+/** Topic line for modules whose video lessons are still being recorded. */
+const VIDEO_COMING_SOON = "Video lesson coming soon"
+
 const mod = (n: number, title: string, items: string[]): CourseModule => ({
   title: `Module ${n} — ${title}`,
   sections: [{ items }],
@@ -152,39 +155,17 @@ export const taxationCourseCatalog: CourseDetails[] = [
         "An Excel contractor TDS register and a case study",
         "Common mistakes",
       ]),
-      mod(5, "TDS on Other Payments", [
-        "Non-salary TDS under Section 393",
-        "Contractors and professional or technical fees",
-        "Rent, commission and interest",
-        "Purchase of goods and immovable property",
-        "Payments to non-residents",
-        "Thresholds, rates, and higher deduction when PAN is missing",
-        "Lower or nil deduction certificates",
-      ]),
-      mod(6, "Depositing TDS", [
-        "Due dates — the 7th of the next month, and 30 April for March",
-        "Paying TDS through a challan",
-        "Book-entry deposits for government deductors",
-        "Interest on late deduction and late payment",
-        "Recording TDS in the books",
-      ]),
-      mod(7, "Quarterly Returns and Certificates", [
-        "Salary return — Form 138 (formerly 24Q)",
-        "Non-salary return — Form 140 (formerly 26Q)",
-        "Non-resident return — Form 144 (formerly 27Q)",
-        "Quarterly due dates — 31 July, 31 October, 31 January and 31 May",
-        "Issuing certificates — Form 130 and Form 131 (formerly 16 and 16A)",
-        "Late filing fees and penalties",
-        "Returns and corrections for periods before April 2026",
-      ]),
-      mod(8, "Reconciliation, Corrections and Notices", [
-        "Annual tax statement — Form 168 (formerly Form 26AS)",
-        "Using the TRACES portal",
-        "Short deduction, late payment and late deduction defaults",
-        "Filing correction statements",
-        "Responding to TDS default notices",
-        "Month-end and quarter-end TDS checklist",
-      ]),
+      mod(5, "TDS on Professional & Technical Fees", ["Professional services, consultancy, technical fees", VIDEO_COMING_SOON]),
+      mod(6, "TDS on Rent", ["Building, land, machinery and equipment rent", VIDEO_COMING_SOON]),
+      mod(7, "TDS on Interest, Commission & Brokerage", ["Interest, commission, brokerage and other payments", VIDEO_COMING_SOON]),
+      mod(8, "Other Important TDS Transactions", ["Property, dividends, winnings, virtual digital assets", VIDEO_COMING_SOON]),
+      mod(9, "TDS Rates & Thresholds", ["Rate charts, limits, PAN and non-filers", VIDEO_COMING_SOON]),
+      mod(10, "TDS Accounting & Journal Entries", ["Purchase, expense, payable, deduction and deposit", VIDEO_COMING_SOON]),
+      mod(11, "TDS Challan & Payment", ["Online payment, challans and Rule 218", VIDEO_COMING_SOON]),
+      mod(12, "TDS Returns & Forms", ["Quarterly returns, Form 141 and other applicable forms", VIDEO_COMING_SOON]),
+      mod(13, "TDS Certificates & Reconciliation", ["Certificates, Form 26AS, AIS and TRACES", VIDEO_COMING_SOON]),
+      mod(14, "TDS Defaults, Interest & Penalties", ["Late deduction, late payment, interest and disallowances", VIDEO_COMING_SOON]),
+      mod(15, "Practical Project & Final Assessment", ["Complete company TDS compliance simulation", VIDEO_COMING_SOON]),
     ],
     assignments: [
       "Identify which payments attract TDS",
@@ -195,7 +176,7 @@ export const taxationCourseCatalog: CourseDetails[] = [
       "Reconcile TDS credit with Form 168",
     ],
     exercises:
-      "Video lessons with a knowledge check in Modules 1–4, then worked TDS calculations and return-preparation scenarios in Modules 5–8.",
+      "Video lessons with a knowledge check in every module; Modules 5–15 videos are being added.",
     finalExam: "30 questions",
     finalPractical:
       "Handle one quarter of TDS for a fictional business — deductions, deposits, the quarterly return and certificates.",
