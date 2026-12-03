@@ -5,6 +5,8 @@ import type { LessonBlock, LessonScreen, QuizQuestion } from "@/lib/lessonTypes"
 
 export const p = (text: string): LessonBlock => ({ type: "paragraph", text })
 export const h = (text: string): LessonBlock => ({ type: "heading", text })
+/** A lesson video; `src` is the 1080p file under public/. */
+export const video = (src: string, title: string): LessonBlock => ({ type: "video", src, title })
 export const note = (text: string): LessonBlock => ({ type: "note", text })
 export const caution = (text: string): LessonBlock => ({ type: "caution", text })
 export const tip = (title: string, text: string): LessonBlock => ({ type: "tip", title, text })

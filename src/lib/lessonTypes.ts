@@ -64,6 +64,8 @@ export type LessonBlock =
       items: { title: string; text: string; source?: { label: string; href: string } }[]
     }
   | { type: "note"; text: string }
+  /** A lesson video (path under public/, e.g. videos/course/m1-lesson-1.mp4, with -720/-480 versions and a .jpg poster). */
+  | { type: "video"; src: string; title: string }
 
 export type LessonScreen = { title: string; blocks: LessonBlock[] }
 

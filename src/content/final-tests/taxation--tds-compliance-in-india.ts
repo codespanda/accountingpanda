@@ -5,21 +5,21 @@ import { fq } from "@/lib/finalTest"
 // options.
 
 export default [
-  // Module 1
-  fq("How many employees does Brightpath have?", "40", ["4", "400", "12"], "Based in Pune."),
-  fq("In the CA firm example, how much does Brightpath pay the firm after TDS?", "₹1,08,000", ["₹1,20,000", "₹12,000", "₹1,32,000"], "₹1,20,000 less 10%."),
-  fq("Which statement do deductees use to claim TDS credit?", "Form 168", ["Form 140", "Form 130", "GSTR-2B"], "The annual tax statement."),
-  fq("Which forms did Brightpath use for Q4 2025-26?", "Form 24Q and 26Q", ["Form 138 and 140", "Form 130 and 131", "Form 168"], "Periods before April 2026 use the old forms."),
-  fq("What does the Income-tax Act, 2025 replace “previous year” and “assessment year” with?", "Tax year", ["Financial period", "Fiscal quarter", "Calendar year"], "From 2026-27."),
-  fq("Why does TDS create an audit trail?", "Payments are reported with the recipient's PAN", ["Payments are made in cash", "It replaces invoices", "It's filed with GST"], "The department can match returns."),
+  // Modules 1–2 (videos: introduction and the new legal framework)
+  fq("A consultant is paid ₹80,000 and the TDS rate is 10%. How much does the consultant receive?", "₹72,000", ["₹80,000", "₹8,000", "₹88,000"], "₹80,000 − ₹8,000 TDS."),
+  fq("A company is a deductor when it pays vendors. What is it when its customers deduct TDS from its invoices?", "A deductee", ["A collector", "An assessee in default", "A designated person"], "The same business can play both roles."),
+  fq("What is the last step of the seven-step TDS cycle?", "Issuing the TDS certificate", ["Paying the vendor", "Depositing the TDS", "Filing the statement"], "Transaction, check, deduct, pay, deposit, file, then certify."),
+  fq("How many characters does a TAN have?", "10 — four letters, five digits and one letter", ["10 — five letters, four digits and one letter", "15", "12 digits"], "A PAN is five letters, four digits and one letter."),
+  fq("An advance is paid to a contractor on 20 March 2026 and the invoice is booked on 5 April 2026. Which Act governs the TDS?", "The Income-tax Act, 1961", ["The Income-tax Act, 2025", "Both", "Neither — advances have no TDS"], "The earlier of credit or payment decides; the payment came first."),
+  fq("TDS of ₹10,000 deducted on 10 July is deposited on 20 August. What interest is due?", "₹300", ["₹150", "₹100", "₹450"], "Two months (or parts) × 1.5% × ₹10,000."),
 
-  // Module 2
-  fq("What's Ananya's taxable salary under the new regime?", "₹17,25,000", ["₹18,00,000", "₹17,50,000", "₹16,00,000"], "₹18,00,000 − ₹75,000."),
-  fq("What's Ananya's annual tax including cess?", "₹1,50,800", ["₹1,45,000", "₹2,40,240", "₹1,20,000"], "₹1,45,000 + 4% cess."),
-  fq("What's Ananya's monthly TDS?", "₹12,567", ["₹15,000", "₹12,083", "₹10,000"], "₹1,50,800 ÷ 12."),
-  fq("How much TDS does Brightpath deduct from Rohan, who earns ₹12,50,000?", "Nil — the rebate covers his tax", ["₹57,500", "₹4,792 a month", "₹1,25,000"], "Taxable ₹11,75,000."),
-  fq("What's the new regime rate on income between ₹16 lakh and ₹20 lakh?", "20%", ["15%", "25%", "30%"], "Tax year 2026-27 slabs."),
-  fq("By when does Brightpath issue Form 130 for 2026-27?", "15 June 2027", ["31 March 2027", "31 May 2027", "31 July 2027"], "Annual salary certificate."),
+  // Modules 3–4 (videos: salary and contractor TDS)
+  fq("Under the new regime, what is the tax rate on income between ₹8 lakh and ₹12 lakh?", "10%", ["5%", "15%", "20%"], "Tax year 2026-27 slabs."),
+  fq("An employee's gross salary is ₹15,00,000 under the new regime. What is the monthly TDS if spread evenly?", "₹8,125", ["₹7,813", "₹12,500", "Nil"], "₹14,25,000 taxable → ₹93,750 + 4% cess = ₹97,500 ÷ 12."),
+  fq("Six months of ₹8,125 TDS have been deducted, then the estimated annual tax rises to ₹1,05,300. What is the new monthly TDS?", "₹9,425", ["₹8,775", "₹8,125", "₹17,550"], "(₹1,05,300 − ₹48,750) ÷ 6 remaining months."),
+  fq("By when must the Q4 (January–March) quarterly TDS statement be filed?", "31 May", ["30 April", "15 June", "31 March"], "Q1 31 July, Q2 31 October, Q3 31 January, Q4 31 May."),
+  fq("An individual's business turnover last year was ₹80 lakh. Must they deduct contractor TDS under Table 6, clause (i)?", "Generally no — they aren't a designated person", ["Yes, always", "Only at 2%", "Only on GST"], "Individuals are covered only above ₹1 crore (business) or ₹50 lakh (profession)."),
+  fq("What does the fourth character 'F' in a contractor's PAN tell you?", "It's a firm, so the 2% rate applies", ["It's an individual — 1%", "It's foreign — no TDS", "It's a company — 1%"], "P individual, F firm, C company, H HUF."),
 
   // Module 3
   fq("What TDS does Brightpath deduct from its monthly ₹40,000 housekeeping bill?", "₹800", ["₹400", "₹4,000", "Nil"], "2% for a company contractor."),

@@ -1,5 +1,6 @@
 import type { CourseDetails } from "@/components/CourseOverview"
 import type { CourseModule } from "@/components/CourseModuleAccordion"
+import { asset } from "@/lib/asset"
 
 const category = { label: "Taxation", href: "/learning/taxation" }
 
@@ -101,27 +102,57 @@ export const taxationCourseCatalog: CourseDetails[] = [
     objective:
       "By the end of this course, learners will identify payments that attract TDS, apply the right rates and thresholds, deposit tax on time, file quarterly TDS returns, issue TDS certificates, and reconcile TDS credit and defaults on the TRACES portal.",
     level: "Intermediate",
-    duration: "4 Hours",
+    duration: "8 Hours",
     badge: "New",
     category,
+    video: { src: asset("videos/tds-compliance/course-intro.mp4"), title: "Welcome to TDS Compliance in India" },
     modules: [
       mod(1, "Introduction to TDS", [
-        "What tax deducted at source is and why it exists",
-        "Deductors and deductees",
-        "PAN and TAN — getting and quoting them",
-        "The Income-tax Act, 2025 — in force from 1 April 2026",
-        "Transition from the 1961 Act — which rules apply to which period",
-        "Where TDS fits in a business's monthly routine",
+        "What TDS is, and calculating it on a simple payment",
+        "Why TDS was introduced — its six purposes",
+        "Deductor, deductee and the government",
+        "The seven-step TDS cycle, from invoice to certificate",
+        "TDS accounting entries",
+        "TDS vs TCS",
+        "Key terms — TAN, PAN, challan, return and certificates",
+        "Practice and assessment",
       ]),
-      mod(2, "TDS on Salaries", [
-        "Salary TDS under Section 392",
-        "Estimating an employee's taxable salary",
-        "Old vs. new tax regime choices",
-        "Employee declarations and investment proofs",
-        "Calculating monthly deductions",
-        "Annual salary certificate — Form 130 (formerly Form 16)",
+      mod(2, "The New TDS Legal Framework", [
+        "How the Income-tax Act, 2025 organises TDS",
+        "Section 392 — TDS on salary",
+        "Section 393 — its three tables and how to read an entry",
+        "Important section 393 payment categories",
+        "Section 395 — lower or nil deduction certificates",
+        "Section 397 — higher TDS, including missing PAN",
+        "Section 398 — defaults, interest and the 30% disallowance",
+        "Transition from the 1961 Act",
+        "Compliance forms — 130, 131 and 141",
+        "An eight-step checklist for every invoice",
       ]),
-      mod(3, "TDS on Other Payments", [
+      mod(3, "TDS on Salary", [
+        "Understanding salary TDS under section 392",
+        "Salary components and the HRA exemption",
+        "New and old tax regimes for 2026-27",
+        "Exemptions and deductions",
+        "Taxable perquisites",
+        "The complete salary TDS calculation",
+        "Monthly payroll and journal entries",
+        "Form 130 (formerly Form 16)",
+        "The salary TDS compliance calendar",
+        "Building a payroll workbook in Excel",
+      ]),
+      mod(4, "TDS on Contractors and Subcontractors", [
+        "Contractor TDS under section 393(1), Table 6 (formerly 194C)",
+        "Designated persons — who must deduct",
+        "1% and 2% rates; ₹30,000 and ₹1,00,000 thresholds",
+        "Individual vs company contractors, and subcontractors",
+        "GST, material and labour, and manpower supply",
+        "Exemptions and special cases",
+        "Payment, return compliance and journal entries",
+        "An Excel contractor TDS register and a case study",
+        "Common mistakes",
+      ]),
+      mod(5, "TDS on Other Payments", [
         "Non-salary TDS under Section 393",
         "Contractors and professional or technical fees",
         "Rent, commission and interest",
@@ -130,14 +161,14 @@ export const taxationCourseCatalog: CourseDetails[] = [
         "Thresholds, rates, and higher deduction when PAN is missing",
         "Lower or nil deduction certificates",
       ]),
-      mod(4, "Depositing TDS", [
+      mod(6, "Depositing TDS", [
         "Due dates — the 7th of the next month, and 30 April for March",
         "Paying TDS through a challan",
         "Book-entry deposits for government deductors",
         "Interest on late deduction and late payment",
         "Recording TDS in the books",
       ]),
-      mod(5, "Quarterly Returns and Certificates", [
+      mod(7, "Quarterly Returns and Certificates", [
         "Salary return — Form 138 (formerly 24Q)",
         "Non-salary return — Form 140 (formerly 26Q)",
         "Non-resident return — Form 144 (formerly 27Q)",
@@ -146,7 +177,7 @@ export const taxationCourseCatalog: CourseDetails[] = [
         "Late filing fees and penalties",
         "Returns and corrections for periods before April 2026",
       ]),
-      mod(6, "Reconciliation, Corrections and Notices", [
+      mod(8, "Reconciliation, Corrections and Notices", [
         "Annual tax statement — Form 168 (formerly Form 26AS)",
         "Using the TRACES portal",
         "Short deduction, late payment and late deduction defaults",
@@ -164,7 +195,7 @@ export const taxationCourseCatalog: CourseDetails[] = [
       "Reconcile TDS credit with Form 168",
     ],
     exercises:
-      "Worked TDS calculations and return-preparation scenarios after each module.",
+      "Video lessons with a knowledge check in Modules 1–4, then worked TDS calculations and return-preparation scenarios in Modules 5–8.",
     finalExam: "30 questions",
     finalPractical:
       "Handle one quarter of TDS for a fictional business — deductions, deposits, the quarterly return and certificates.",

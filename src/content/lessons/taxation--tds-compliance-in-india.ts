@@ -1,4 +1,5 @@
 import type { CourseLessons } from "@/lib/lessonTypes"
+import { tdsVideoModules } from "@/content/tds-video-modules"
 import {
   bullets,
   caution,
@@ -20,244 +21,22 @@ import {
 } from "@/lib/lessonKit"
 
 // TDS Compliance in India — lesson screens by module index (0 = Module 1).
+// Modules 1–4 are video modules (src/content/tds-video-modules.ts); 5–8 are written.
 // The course follows Brightpath Software Solutions Pvt Ltd, Pune (40 staff),
 // through tax year 2026-27 — the first year under the Income-tax Act, 2025.
 // Rates and thresholds shown are the commonly applicable ones; always confirm
 // against the Act and rules.
 
 const lessons: CourseLessons = {
-  0: [
+  // Written out per module so scripts/prerender-routes.mjs finds each module's page.
+  0: [...tdsVideoModules[0]],
+  1: [...tdsVideoModules[1]],
+  2: [...tdsVideoModules[2]],
+  3: [...tdsVideoModules[3]],
+  4: [
     overview(
-      "Module 1 — Introduction to TDS",
-      ["Tax deducted at source (TDS) makes the payer collect tax when paying. This module introduces TDS and the new Income-tax Act, 2025 through Brightpath Software Solutions."],
-      ["Explain what TDS is and why it exists", "Identify deductors and deductees", "Obtain and quote PAN and TAN", "Describe the Income-tax Act, 2025 in force from 1 April 2026", "Apply the transition rules from the 1961 Act", "Fit TDS into a monthly routine"],
-    ),
-    screen(
-      "Meet Brightpath Software Solutions",
-      p("Brightpath Software Solutions Pvt Ltd builds apps for clients from an office in Pune. It has 40 employees and pays contractors, consultants, landlords and overseas software suppliers."),
-      table(
-        ["Payment", "TDS area"],
-        [
-          ["Monthly salaries", "Salary TDS"],
-          ["Housekeeping contractor", "Contractor payments"],
-          ["CA firm and freelance designers", "Professional fees"],
-          ["Office rent", "Rent"],
-          ["Laptop purchases", "Purchase of goods"],
-          ["US software licence", "Payments to non-residents"],
-        ],
-      ),
-      p("Kavya, the finance executive, handles TDS for tax year 2026-27 — the first year under the Income-tax Act, 2025."),
-    ),
-    screen(
-      "What TDS is and why it exists",
-      p("Under TDS, the person making certain payments deducts tax and deposits it with the government. The recipient gets credit for it against their own tax."),
-      bullets(
-        "Collects tax as income is earned, not only at year end.",
-        "Widens the tax base — payments are reported with the recipient's PAN.",
-        "Creates an audit trail the department can match with returns.",
-      ),
-      example([["Brightpath pays a CA firm's fee", "₹1,20,000"], ["TDS at 10% deposited with the government", "−₹12,000"]], ["Paid to the CA firm", "₹1,08,000"]),
-    ),
-    screen(
-      "Deductors and deductees",
-      terms(
-        ["Deductor", "The payer who must deduct TDS — Brightpath."],
-        ["Deductee", "The recipient whose tax is deducted — employees, the CA firm, the landlord."],
-        ["Credit", "The deductee claims the TDS in their return, using the annual tax statement (Form 168)."],
-      ),
-      note("Deductor obligations: deduct, deposit, file quarterly statements and issue certificates."),
-    ),
-    screen(
-      "PAN and TAN",
-      table(
-        ["Number", "Who has it", "Used for"],
-        [
-          ["PAN — Permanent Account Number", "Every taxpayer, including deductees", "Quoted by deductees so TDS reaches their account"],
-          ["TAN — Tax Deduction and Collection Account Number", "Every deductor", "Quoted on challans, statements and certificates"],
-        ],
-      ),
-      caution("If a deductee doesn't give a valid PAN, TDS is generally deducted at a higher rate — usually 20% or twice the normal rate, whichever is higher."),
-    ),
-    screen(
-      "The Income-tax Act, 2025 and the transition",
-      table(
-        ["Topic", "Rule"],
-        [
-          ["Commencement", "The Income-tax Act, 2025 applies from 1 April 2026 (tax year 2026-27)"],
-          ["Tax year", "Replaces “previous year” and “assessment year”"],
-          ["TDS sections", "Salary under section 392; other payments under section 393"],
-          ["Rates and thresholds", "Largely carried over from the 1961 Act"],
-          ["Forms", "New numbers — e.g. Form 138 (was 24Q), Form 140 (was 26Q), Form 130 (was 16)"],
-          ["Earlier periods", "Payments and statements up to 31 March 2026 stay under the 1961 Act and old forms"],
-        ],
-      ),
-      p("So Brightpath's March 2026 TDS and its Q4 2025-26 statements (due 31 May 2026) used the old Form 24Q and 26Q."),
-    ),
-    screen(
-      "TDS in the monthly routine",
-      table(
-        ["When", "Task"],
-        [
-          ["When booking or paying", "Check if TDS applies, the rate and the PAN"],
-          ["Month end", "Reconcile TDS payable in the books"],
-          ["By the 7th", "Deposit last month's TDS"],
-          ["Quarter end + about a month", "File quarterly statements"],
-          ["After filing", "Issue certificates"],
-        ],
-      ),
-    ),
-    mistakes(
-      ["Paying the gross amount without checking TDS", "Check every relevant payment."],
-      ["Not collecting PAN", "Higher deduction applies."],
-      ["Using new forms for old periods", "Pre-April 2026 periods use the old forms."],
-      ["Quoting the wrong TAN", "Credit goes to the wrong place."],
-    ),
-    check(
-      1,
-      q("Who deducts TDS?", ["The payer (deductor)", "The recipient", "The bank", "The auditor"], 0, "And deposits it."),
-      q("Which number must a deductor quote on challans and statements?", ["TAN", "GSTIN", "Aadhaar", "CIN"], 0, "Tax Deduction Account Number."),
-      q("From when does the Income-tax Act, 2025 apply?", ["1 April 2026", "1 April 2025", "1 January 2026", "1 April 2027"], 0, "Tax year 2026-27."),
-      q("Which section covers salary TDS under the new Act?", ["Section 392", "Section 393", "Section 192", "Section 58"], 0, "Other payments are under 393."),
-      q("Which law governs TDS on a payment made in March 2026?", ["The Income-tax Act, 1961", "The Income-tax Act, 2025", "The GST Act", "Neither"], 0, "Periods before 1 April 2026."),
-    ),
-    screen(
-      "Practical exercises",
-      exercises(
-        [
-          "Exercise 1 — Net payment",
-          ["Brightpath pays a consultant ₹80,000 with TDS at 10%. How much is paid to the consultant and deposited with the government?"],
-          ["₹72,000 to the consultant; ₹8,000 deposited."],
-        ],
-        [
-          "Exercise 2 — Which forms?",
-          ["Which salary statement does Brightpath file for (a) Jan–Mar 2026, (b) Apr–Jun 2026?"],
-          ["(a) Form 24Q under the 1961 Act. (b) Form 138 under the 2025 Act."],
-        ],
-      ),
-    ),
-    summary(
-      ["What TDS is", "Deductors and deductees", "PAN and TAN", "The Income-tax Act, 2025 and transition rules", "The monthly TDS routine"],
-      "TDS turns every payer into a tax collector — deduct, deposit, report and certify, under the new Act from 1 April 2026.",
-    ),
-  ],
-  1: [
-    overview(
-      "Module 2 — TDS on Salaries",
-      ["Salary TDS is spread across the year based on each employee's estimated tax. This module calculates it for two Brightpath employees."],
-      ["Apply salary TDS under section 392", "Estimate an employee's taxable salary", "Handle old vs. new regime choices", "Use employee declarations and proofs", "Calculate monthly deductions", "Issue Form 130"],
-    ),
-    screen(
-      "Salary TDS under section 392",
-      bullets(
-        "The employer deducts tax at the average rate on estimated annual salary — not a fixed percentage.",
-        "TDS is spread evenly over the remaining months, and revised when salary or declarations change.",
-        "Applies only when the employee's estimated income is taxable.",
-      ),
-      tip("Revisit regularly", "Kavya recalculates every employee's TDS after pay rises, bonuses and the January proof submission."),
-    ),
-    screen(
-      "Estimating taxable salary",
-      table(
-        ["Ananya, senior developer — tax year 2026-27", "New regime"],
-        [
-          ["Gross salary", "₹18,00,000"],
-          ["Less: standard deduction", "(₹75,000)"],
-        ],
-        { footer: ["Taxable salary", "₹17,25,000"], numeric: [1] },
-      ),
-      note("Other income the employee declares (e.g. interest) can be included, and TDS by other deductors taken into account, if the employee provides the details."),
-    ),
-    screen(
-      "Old vs. new tax regime",
-      table(
-        ["New regime slabs (tax year 2026-27)", "Rate"],
-        [
-          ["Up to ₹4,00,000", "Nil"],
-          ["₹4,00,001 – ₹8,00,000", "5%"],
-          ["₹8,00,001 – ₹12,00,000", "10%"],
-          ["₹12,00,001 – ₹16,00,000", "15%"],
-          ["₹16,00,001 – ₹20,00,000", "20%"],
-          ["₹20,00,001 – ₹24,00,000", "25%"],
-          ["Above ₹24,00,000", "30%"],
-        ],
-      ),
-      p("The new regime is the default. Employees may choose the old regime (slabs of 5%, 20% and 30% with deductions such as HRA and investments) by telling the employer — for salary TDS, the choice can be made each year."),
-      note("Rebate: in the new regime, no tax if taxable income is up to ₹12 lakh. Health and education cess of 4% applies on top of tax."),
-    ),
-    screen(
-      "Declarations and proofs",
-      steps(
-        ["April", "Employees declare their regime and planned investments, rent and loans."],
-        ["Through the year", "TDS uses the declarations."],
-        ["January", "Employees submit proofs: rent receipts, investment statements, home loan certificates."],
-        ["February–March", "TDS is recalculated on verified amounts; any shortfall is deducted from the remaining salaries."],
-      ),
-      caution("If proofs aren't submitted, the employer recalculates without those deductions — the employee's last salaries can drop sharply."),
-    ),
-    screen(
-      "Calculating monthly deductions",
-      table(
-        ["Ananya — new regime", "Amount"],
-        [
-          ["₹4,00,001 – ₹8,00,000 at 5%", "₹20,000"],
-          ["₹8,00,001 – ₹12,00,000 at 10%", "₹40,000"],
-          ["₹12,00,001 – ₹16,00,000 at 15%", "₹60,000"],
-          ["₹16,00,001 – ₹17,25,000 at 20%", "₹25,000"],
-          ["Tax", "₹1,45,000"],
-          ["Cess 4%", "₹5,800"],
-        ],
-        { footer: ["Annual tax", "₹1,50,800"], numeric: [1] },
-      ),
-      p("Monthly TDS: ₹1,50,800 ÷ 12 = ₹12,567."),
-      p("Rohan earns ₹12,50,000: taxable salary ₹11,75,000, tax before rebate ₹57,500 — fully covered by the rebate. Brightpath deducts no TDS."),
-    ),
-    screen(
-      "Form 130 — the annual salary certificate",
-      bullets(
-        "Form 130 replaces Form 16 from tax year 2026-27.",
-        "Shows salary, exemptions, deductions, tax computed and TDS deposited.",
-        "Issued once a year — generally by 15 June after the tax year.",
-        "Brightpath issues Form 130 for 2026-27 by 15 June 2027.",
-      ),
-    ),
-    mistakes(
-      ["Deducting a flat percentage of salary", "Use the average rate on estimated income."],
-      ["Ignoring the rebate", "Employees under ₹12 lakh taxable income may owe nothing."],
-      ["Not recalculating after proofs", "Update TDS for actual deductions."],
-      ["Forgetting cess", "Add 4%."],
-    ),
-    check(
-      2,
-      q("How is monthly salary TDS calculated?", ["Estimated annual tax spread over the remaining months", "A flat 10% of salary", "Only in March", "As the employee chooses"], 0, "At the average rate."),
-      q("What's the new regime standard deduction for salaried employees?", ["₹75,000", "₹50,000", "₹1,50,000", "Nil"], 0, "₹50,000 in the old regime."),
-      q("Up to what taxable income is there no tax in the new regime because of the rebate?", ["₹12 lakh", "₹5 lakh", "₹7 lakh", "₹4 lakh"], 0, "Marginal relief applies just above."),
-      q("When do employees usually submit investment proofs?", ["January", "April", "June", "Never"], 0, "TDS is then recalculated."),
-      q("Which form replaces Form 16?", ["Form 130", "Form 138", "Form 168", "Form 140"], 0, "The annual salary certificate."),
-    ),
-    screen(
-      "Practical exercises",
-      exercises(
-        [
-          "Exercise 1 — New regime TDS",
-          ["Priya earns ₹15,75,000 in tax year 2026-27 under the new regime. Calculate annual tax and monthly TDS."],
-          ["Taxable ₹15,00,000. Tax: ₹20,000 + ₹40,000 + ₹45,000 = ₹1,05,000; cess ₹4,200; total ₹1,09,200; monthly ₹9,100."],
-        ],
-        [
-          "Exercise 2 — Old regime check",
-          ["Ananya's old regime taxable income (after ₹50,000 standard deduction, ₹1,80,000 HRA, ₹1,50,000 investments and ₹25,000 health insurance) is ₹13,95,000. Which regime suits her?"],
-          ["Old regime tax: ₹12,500 + ₹1,00,000 + ₹1,18,500 = ₹2,31,000 + cess = ₹2,40,240. The new regime (₹1,50,800) is lower."],
-        ],
-      ),
-    ),
-    summary(
-      ["Salary TDS under section 392", "Estimating taxable salary", "New and old regime slabs", "Declarations and proofs", "Monthly TDS calculation", "Form 130"],
-      "Salary TDS is a year-long estimate — calculate it from each employee's taxable income and keep it updated.",
-    ),
-  ],
-  2: [
-    overview(
-      "Module 3 — TDS on Other Payments",
-      ["Most non-salary TDS falls under section 393. This module applies it to Brightpath's contractors, consultants, landlord, suppliers and overseas vendor."],
+      "Module 5 — TDS on Other Payments",
+      ["From here the course follows one business through tax year 2026-27: Brightpath Software Solutions Pvt Ltd, a 40-person app developer in Pune, where Kavya, the finance executive, handles TDS.", "Most non-salary TDS falls under section 393. This module applies it to Brightpath's contractors, consultants, landlord, suppliers and overseas vendor."],
       ["Apply non-salary TDS under section 393", "Deduct on contractors and professional or technical fees", "Deduct on rent, commission and interest", "Deduct on purchases of goods and immovable property", "Handle payments to non-residents", "Apply thresholds, higher rates and lower deduction certificates"],
     ),
     screen(
@@ -333,7 +112,7 @@ const lessons: CourseLessons = {
       ["Using treaty rates without documents", "Get the TRC and declarations first."],
     ),
     check(
-      3,
+      5,
       q("TDS rate on professional fees?", ["10%", "2%", "1%", "30%"], 0, "Above ₹50,000 a year."),
       q("Monthly rent threshold for TDS on rent?", ["₹50,000", "₹20,000", "₹2,40,000", "₹1,00,000"], 0, "Per month."),
       q("TDS rate for a company contractor?", ["2%", "1%", "10%", "5%"], 0, "1% for individuals and HUFs."),
@@ -360,9 +139,9 @@ const lessons: CourseLessons = {
       "Check the payment type, the threshold and the PAN — then deduct at the right rate when the amount is credited or paid.",
     ),
   ],
-  3: [
+  5: [
     overview(
-      "Module 4 — Depositing TDS",
+      "Module 6 — Depositing TDS",
       ["Deducted TDS is government money held in trust. This module deposits Brightpath's TDS on time and records it correctly."],
       ["Know the due dates for deposit", "Pay TDS through a challan", "Understand book-entry deposits for government deductors", "Calculate interest on late deduction and late payment", "Record TDS in the books"],
     ),
@@ -419,7 +198,7 @@ const lessons: CourseLessons = {
       ["Booking the gross amount as payable", "Split the TDS payable."],
     ),
     check(
-      4,
+      6,
       q("By when must TDS deducted in July be deposited?", ["7 August", "30 July", "15 August", "30 April"], 0, "7th of the next month."),
       q("By when must TDS deducted in March be deposited?", ["30 April", "7 April", "31 March", "31 May"], 0, "The March exception."),
       q("Interest rate for TDS deducted but deposited late?", ["1.5% a month or part", "1% a month", "18% a year", "2% a month"], 0, "From deduction to deposit."),
@@ -446,9 +225,9 @@ const lessons: CourseLessons = {
       "Deposit TDS by the 7th, keep the challan details, and pay any interest before filing the statement.",
     ),
   ],
-  4: [
+  6: [
     overview(
-      "Module 5 — Quarterly Returns and Certificates",
+      "Module 7 — Quarterly Returns and Certificates",
       ["Every quarter, Brightpath reports what it deducted and deposited. This module files the statements and issues certificates under the new forms."],
       ["File the salary statement — Form 138", "File the non-salary statement — Form 140", "File the non-resident statement — Form 144", "Meet the quarterly due dates", "Issue Form 130 and Form 131", "Understand late fees, penalties and pre-April 2026 periods"],
     ),
@@ -518,7 +297,7 @@ const lessons: CourseLessons = {
       ["New forms for old quarters", "Use 24Q/26Q/27Q for periods before April 2026."],
     ),
     check(
-      5,
+      7,
       q("Which form is the non-salary statement for residents from 2026-27?", ["Form 140", "Form 138", "Form 144", "Form 26Q"], 0, "Formerly 26Q."),
       q("When is the Q2 statement for 2026-27 due?", ["31 October 2026", "31 July 2026", "15 October 2026", "31 January 2027"], 0, "July–September quarter."),
       q("When is the Q4 statement due?", ["31 May", "30 April", "15 June", "31 March"], 0, "For January–March."),
@@ -545,9 +324,9 @@ const lessons: CourseLessons = {
       "File each quarter's statement on time with correct PANs and challans — certificates and deductees' credit depend on it.",
     ),
   ],
-  5: [
+  7: [
     overview(
-      "Module 6 — Reconciliation, Corrections and Notices",
+      "Module 8 — Reconciliation, Corrections and Notices",
       ["After filing, Brightpath checks that everything matched, fixes errors and responds to default notices."],
       ["Use the annual tax statement — Form 168", "Work with the TRACES portal", "Understand short deduction, late payment and late deduction defaults", "File correction statements", "Respond to TDS default notices", "Use a month-end and quarter-end checklist"],
     ),
@@ -630,7 +409,7 @@ const lessons: CourseLessons = {
       ["No notice log", "Track every notice and response."],
     ),
     check(
-      6,
+      8,
       q("Which form replaces Form 26AS?", ["Form 168", "Form 130", "Form 140", "Form 131"], 0, "The annual tax statement."),
       q("What's the usual cause of TDS missing from a deductee's statement?", ["Wrong PAN or statement not filed", "The deductee's bank", "GST errors", "Weekend payments"], 0, "Fix it promptly."),
       q("What does a short payment default mean?", ["The challan is less than the TDS reported", "TDS was deducted at a lower rate", "The statement was late", "The PAN was missing"], 0, "Pay the difference."),

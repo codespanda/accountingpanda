@@ -18,6 +18,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { asset } from "@/lib/asset"
 import type { LessonBlock, LessonScreen } from "@/lib/lessonTypes"
 import { ScreenProgress } from "@/components/lessons/ScreenProgress"
 import { maxReachableScreen } from "@/lib/screenProgress"
@@ -371,6 +372,8 @@ function Block({ block, onPass }: { block: LessonBlock; onPass?: () => void }) {
           ))}
         </div>
       )
+    case "video":
+      return <LessonVideo src={asset(block.src)} title={block.title} label="Watch the lesson" />
     case "knowledge-check":
       return <LessonKnowledgeCheck questions={block.questions} passCount={block.passCount} onPass={onPass} />
     case "exercises":
