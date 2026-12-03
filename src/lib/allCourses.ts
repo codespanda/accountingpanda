@@ -54,3 +54,16 @@ export const allCourses: CourseCard[] = [
   ...excelCourseCatalog.map((c) => toCourseCard(c, "/learning/excel-for-accountants")),
   ...businessFinanceCourseCatalog.map((c) => toCourseCard(c, "/learning/business-finance")),
 ]
+
+/** Hand-picked courses shown first on the Learning Center; edit this list to change them. */
+const popularCourseHrefs = [
+  "/learning/bookkeeping/bookkeeping-basics-for-beginners",
+  "/learning/taxation/learn-gst-in-india",
+  "/learning/taxation/tds-compliance-in-india",
+  "/learning/payroll/payroll-processing-in-india",
+]
+
+export const popularCourses: CourseCard[] = popularCourseHrefs.flatMap((href) => {
+  const course = allCourses.find((c) => c.href === href)
+  return course ? [course] : []
+})

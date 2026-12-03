@@ -70,9 +70,9 @@ export function CourseCategoryPage({
 }
 
 /** A responsive grid of linked course cards. */
-export function CourseCardGrid({ courses }: { courses: CourseCard[] }) {
+export function CourseCardGrid({ courses, columns = 3 }: { courses: CourseCard[]; columns?: 3 | 4 }) {
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
       {courses.map((course) => (
         <Link
           key={course.title}

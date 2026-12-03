@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Seo } from "@/components/Seo"
 import { asset } from "@/lib/asset"
 import { CourseCardGrid } from "@/components/CourseCategoryPage"
-import { allCourses } from "@/lib/allCourses"
+import { allCourses, popularCourses } from "@/lib/allCourses"
 
 const trustBadges = [
   { icon: Award, label: "Expert Instructors" },
@@ -81,6 +81,24 @@ export function Learning() {
               height={747}
               className="mx-auto h-auto w-full max-w-[480px] drop-shadow-2xl"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Most popular */}
+      <section className="container-px pt-4">
+        <div className="mx-auto max-w-7xl rounded-[28px] bg-white px-6 sm:px-10 lg:px-14 py-16 lg:py-20">
+          <span className="text-xs font-semibold uppercase tracking-wide text-brand-green">
+            Most Popular
+          </span>
+          <h2 className="mt-2 text-2xl font-bold text-brand-heading sm:text-3xl">
+            Top Courses
+          </h2>
+          <p className="mt-2 text-sm text-gray-500">
+            The courses learners start with most.
+          </p>
+          <div className="mt-8">
+            <CourseCardGrid courses={popularCourses} columns={4} />
           </div>
         </div>
       </section>
