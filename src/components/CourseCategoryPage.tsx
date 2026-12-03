@@ -62,40 +62,47 @@ export function CourseCategoryPage({
       {/* Course grid */}
       <section className="container-px pt-4">
         <div className="mx-auto max-w-7xl rounded-[28px] bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.map((course) => (
-              <Link
-                key={course.title}
-                to={course.href}
-                className="group flex flex-col overflow-hidden rounded-[22px] bg-brand-bg"
-              >
-                {course.image && <CourseCardImage image={course.image} badge={course.badge} />}
-                <div className="flex flex-1 flex-col p-5">
-                  <h2 className="text-base font-semibold leading-snug text-brand-heading group-hover:text-brand-green">
-                    {course.title}
-                  </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-500">{course.body}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-gray-500">
-                    <span className="flex items-center gap-1.5">
-                      <Clock3 className="h-3.5 w-3.5" />
-                      {course.duration}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <BarChart3 className="h-3.5 w-3.5" />
-                      {course.level}
-                    </span>
-                    <span>{course.modules} modules</span>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-green">
-                    View course
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <CourseCardGrid courses={courses} />
         </div>
       </section>
     </>
+  )
+}
+
+/** A responsive grid of linked course cards. */
+export function CourseCardGrid({ courses }: { courses: CourseCard[] }) {
+  return (
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {courses.map((course) => (
+        <Link
+          key={course.title}
+          to={course.href}
+          className="group flex flex-col overflow-hidden rounded-[22px] bg-brand-bg"
+        >
+          {course.image && <CourseCardImage image={course.image} badge={course.badge} />}
+          <div className="flex flex-1 flex-col p-5">
+            <h2 className="text-base font-semibold leading-snug text-brand-heading group-hover:text-brand-green">
+              {course.title}
+            </h2>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-500">{course.body}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-gray-500">
+              <span className="flex items-center gap-1.5">
+                <Clock3 className="h-3.5 w-3.5" />
+                {course.duration}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <BarChart3 className="h-3.5 w-3.5" />
+                {course.level}
+              </span>
+              <span>{course.modules} modules</span>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-green">
+              View course
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </div>
+        </Link>
+      ))}
+    </div>
   )
 }
