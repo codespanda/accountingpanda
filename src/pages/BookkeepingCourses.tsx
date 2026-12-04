@@ -22,34 +22,6 @@ const courses = [
     href: "/learning/bookkeeping/bookkeeping-basics-for-beginners",
   },
   {
-    title: "Double-Entry Bookkeeping Explained",
-    image: "assets/course-double-entry.jpg",
-    body: "Understand debits, credits, and how every transaction balances.",
-    duration: "3.0 Hours",
-    level: "Beginner",
-  },
-  {
-    title: "Chart of Accounts Setup",
-    image: "assets/course-chart-of-accounts.jpg",
-    body: "Build a chart of accounts that fits your business from day one.",
-    duration: "2.0 Hours",
-    level: "Beginner",
-  },
-  {
-    title: "Recording Journal Entries",
-    image: "assets/course-journal-entries.jpg",
-    body: "Practice recording common transactions accurately and consistently.",
-    duration: "2.8 Hours",
-    level: "Beginner",
-  },
-  {
-    title: "Bank Reconciliation Fundamentals",
-    image: "assets/course-bank-reconciliation.jpg",
-    body: "Match bank statements to your books and catch discrepancies early.",
-    duration: "3.5 Hours",
-    level: "Intermediate",
-  },
-  {
     title: "Accounts Payable Management",
     image: "assets/course-accounts-payable.jpg",
     body: "Track vendor bills, due dates, and payments without missing a beat.",
@@ -69,13 +41,6 @@ const courses = [
     body: "A repeatable checklist for closing the books accurately every month.",
     duration: "4.0 Hours",
     level: "Intermediate",
-  },
-  {
-    title: "Payroll Basics for Bookkeepers",
-    image: "assets/course-payroll.jpg",
-    body: "What bookkeepers need to know about processing payroll accurately.",
-    duration: "3.5 Hours",
-    level: "Advanced",
   },
   {
     title: "Advanced Bookkeeping & Adjusting Entries",
@@ -98,7 +63,7 @@ export function BookkeepingCourses() {
     <>
       <Seo
         title="Bookkeeping Courses"
-        description="Basics to advanced bookkeeping — 12 practical courses covering journal entries, reconciliation, accounts payable & receivable, month-end close, and more."
+        description="Basics to advanced bookkeeping — practical courses covering the fundamentals, accounts payable & receivable, month-end close and adjusting entries."
         path="/learning/bookkeeping"
       />
 

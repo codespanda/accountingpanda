@@ -11,14 +11,9 @@ import { businessFinanceCourseCatalog } from "@/pages/courses/businessFinanceCou
 
 /** The bookkeeping catalog has no images of its own; these match the Bookkeeping page. */
 const bookkeepingImages: Record<string, string> = {
-  "double-entry-bookkeeping-explained": "assets/course-double-entry.jpg",
-  "chart-of-accounts-setup": "assets/course-chart-of-accounts.jpg",
-  "recording-journal-entries": "assets/course-journal-entries.jpg",
-  "bank-reconciliation-fundamentals": "assets/course-bank-reconciliation.jpg",
   "accounts-payable-management": "assets/course-accounts-payable.jpg",
   "accounts-receivable-and-invoicing": "assets/course-accounts-receivable.jpg",
   "month-end-close-process": "assets/course-month-end-close.jpg",
-  "payroll-basics-for-bookkeepers": "assets/course-payroll.jpg",
   "advanced-bookkeeping-and-adjusting-entries": "assets/course-advanced-bookkeeping.jpg",
 }
 
