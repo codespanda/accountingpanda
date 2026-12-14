@@ -1,0 +1,52 @@
+name: Write automatic blog post
+
+# Every Monday, Wednesday and Friday at 06:00 IST, Claude researches a trending
+# accounting topic and writes a post (scripts/generate-blog-post.mjs). The post
+# is saved as a scheduled post that goes live about 4 hours later through the
+# "Publish scheduled blog posts" workflow, so it can be reviewed, edited or
+# deleted in the Blog Studio first. Pause or run it from the Blog Studio, or
+# from the Actions tab.
+#
+# Needs the repository secret ANTHROPIC_API_KEY.
+
+on:
+  schedule:
+    - cron: "30 0 * * 1,3,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-blog-post
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - id: post
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/generate-blog-post.mjs
+      - env:
+          TITLE: ${{ steps.post.outputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/blog-scheduled public/assets
+          git commit -m "Schedule automatic blog post: $TITLE"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
