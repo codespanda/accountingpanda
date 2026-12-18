@@ -32,7 +32,7 @@ export const posts: Post[] = [
     readTime: "10 min read",
     featured: true,
     slug: "why-your-bank-reconciliation-doesnt-match-and-what-its-really-telling-you",
-    image: asset("assets/blog-bank-reconciliation-doesnt-match.jpg"),
+    image: asset("assets/blog-why-bank-reconciliation-doesnt-match.jpg"),
   },
   {
     title: "Monthly Closing Process: A Complete Guide for Businesses with AccountingPanda AI Accountant",

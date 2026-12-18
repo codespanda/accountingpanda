@@ -123,7 +123,7 @@ export function BankReconciliationMismatchPost() {
         title="Why Your Bank Reconciliation Doesn't Match — And What It's Really Telling You"
         description="10 common reasons a bank reconciliation won't balance, a step-by-step process to investigate the difference, and why chasing zero isn't the same as getting it right."
         path="/blog/why-your-bank-reconciliation-doesnt-match-and-what-its-really-telling-you"
-        image={asset("assets/blog-bank-reconciliation-doesnt-match.jpg")}
+        image={asset("assets/blog-why-bank-reconciliation-doesnt-match.jpg")}
         type="article"
         datePublished="2026-09-11"
       />
@@ -170,8 +170,8 @@ export function BankReconciliationMismatchPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-bank-reconciliation-doesnt-match.jpg")}
-              alt="Infographic: Why Your Bank Reconciliation Doesn't Match — And What It's Really Telling You"
+              src={asset("assets/blog-why-bank-reconciliation-doesnt-match.jpg")}
+              alt="Why Your Bank Reconciliation Doesn't Match: a bank balance of ₹1,50,000 against a book balance of ₹1,47,500, with common reasons listed"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />
           </div>
