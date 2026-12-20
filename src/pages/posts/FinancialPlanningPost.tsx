@@ -172,7 +172,7 @@ export function FinancialPlanningPost() {
         title="How Financial Planning Helps Your Business Grow Faster"
         description="A strong financial plan gives your business direction, control and confidence to scale sustainably and profitably — here are 8 ways it drives growth."
         path="/blog/how-financial-planning-helps-your-business-grow-faster"
-        image={asset("assets/blog-financial-planning.jpg")}
+        image={asset("assets/blog-financial-planning-cover.jpg")}
         type="article"
         datePublished="2026-08-16"
       />
@@ -216,7 +216,7 @@ export function FinancialPlanningPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-financial-planning.jpg")}
+              src={asset("assets/blog-financial-planning-cover.jpg")}
               alt="Infographic: How Financial Planning Helps Your Business Grow Faster"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

@@ -102,7 +102,7 @@ export function AIVsTraditionalBookkeepingPost() {
         title="AI vs. Traditional Bookkeeping: Which Is Better for Small Businesses?"
         description="A practical comparison of AI-powered and traditional bookkeeping — where each wins, what a hybrid approach looks like, and what small businesses should consider before choosing."
         path="/blog/ai-vs-traditional-bookkeeping-which-is-better-for-small-businesses"
-        image={asset("assets/blog-ai-vs-traditional-bookkeeping.jpg")}
+        image={asset("assets/blog-ai-vs-traditional-bookkeeping-cover.jpg")}
         type="article"
         datePublished="2026-09-01"
       />
@@ -149,7 +149,7 @@ export function AIVsTraditionalBookkeepingPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-ai-vs-traditional-bookkeeping.jpg")}
+              src={asset("assets/blog-ai-vs-traditional-bookkeeping-cover.jpg")}
               alt="Infographic: AI vs. Traditional Bookkeeping — Which Is Better for Small Businesses?"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

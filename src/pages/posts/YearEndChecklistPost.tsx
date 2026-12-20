@@ -148,7 +148,7 @@ export function YearEndChecklistPost() {
         title="Year-End Accounting Checklist for Small Businesses"
         description="A practical, step-by-step year-end accounting checklist for small businesses — reconciliations, payroll, fixed assets, tax prep, and a final close-out list."
         path="/blog/year-end-accounting-checklist-for-small-businesses"
-        image={asset("assets/blog-year-end-checklist.jpg")}
+        image={asset("assets/blog-year-end-checklist-cover.jpg")}
         type="article"
         datePublished="2026-08-31"
       />
@@ -195,7 +195,7 @@ export function YearEndChecklistPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-year-end-checklist.jpg")}
+              src={asset("assets/blog-year-end-checklist-cover.jpg")}
               alt="Infographic: Year-End Accounting Checklist for Small Businesses"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

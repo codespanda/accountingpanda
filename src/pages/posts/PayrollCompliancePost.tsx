@@ -124,7 +124,7 @@ export function PayrollCompliancePost() {
         title="Payroll & Superannuation: Common Compliance Traps in Australia"
         description="Superannuation guarantee changes catch many employers off guard. Here's what to check before your next pay run."
         path="/blog/payroll-superannuation-common-compliance-traps-in-australia"
-        image={asset("assets/blog-payroll-superannuation.jpg")}
+        image={asset("assets/blog-payroll-superannuation-cover.jpg")}
         type="article"
         datePublished="2026-07-18"
       />
@@ -170,7 +170,7 @@ export function PayrollCompliancePost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-payroll-superannuation.jpg")}
+              src={asset("assets/blog-payroll-superannuation-cover.jpg")}
               alt="Infographic: Payroll & Superannuation — Common Compliance Traps in Australia"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

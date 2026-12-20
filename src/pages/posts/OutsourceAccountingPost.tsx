@@ -71,7 +71,7 @@ export function OutsourceAccountingPost() {
         title="When Should a Growing Business Outsource Its Accounting?"
         description="The signs it's time to hand bookkeeping and reporting to a dedicated team — and how to make the transition smooth."
         path="/blog/when-should-a-growing-business-outsource-its-accounting"
-        image={asset("assets/blog-when-to-outsource.jpg")}
+        image={asset("assets/blog-when-to-outsource-cover.jpg")}
         type="article"
         datePublished="2026-07-09"
       />
@@ -116,7 +116,7 @@ export function OutsourceAccountingPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-when-to-outsource.jpg")}
+              src={asset("assets/blog-when-to-outsource-cover.jpg")}
               alt="Infographic: When Should a Growing Business Outsource Its Accounting?"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

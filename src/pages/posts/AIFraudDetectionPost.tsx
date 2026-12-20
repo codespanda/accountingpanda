@@ -130,7 +130,7 @@ export function AIFraudDetectionPost() {
         title="How AI Can Detect Accounting Errors and Fraud"
         description="How AI analyzes 100% of transactions to catch duplicate payments, unusual journal entries, expense anomalies, and vendor fraud — and where accountants still make the call."
         path="/blog/how-ai-can-detect-accounting-errors-and-fraud"
-        image={asset("assets/blog-ai-fraud-detection.jpg")}
+        image={asset("assets/blog-ai-fraud-detection-cover.jpg")}
         type="article"
         datePublished="2026-08-30"
       />
@@ -176,7 +176,7 @@ export function AIFraudDetectionPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-ai-fraud-detection.jpg")}
+              src={asset("assets/blog-ai-fraud-detection-cover.jpg")}
               alt="Infographic: How AI Can Detect Accounting Errors and Fraud"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

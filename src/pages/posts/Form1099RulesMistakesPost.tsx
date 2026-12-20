@@ -87,7 +87,7 @@ export function Form1099RulesMistakesPost() {
         title="1099 Reporting: Deadlines, Rules, and Common Mistakes Businesses Should Know"
         description="A practical guide to 1099-NEC and 1099-MISC rules, 2027 filing deadlines for 2026 payments, the most common mistakes, penalty amounts, and a year-end checklist."
         path="/blog/1099-reporting-deadlines-rules-and-common-mistakes-businesses-should-know"
-        image={asset("assets/blog-1099-rules-mistakes.jpg")}
+        image={asset("assets/blog-1099-rules-mistakes-cover.jpg")}
         type="article"
         datePublished="2026-09-07"
       />
@@ -135,7 +135,7 @@ export function Form1099RulesMistakesPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-1099-rules-mistakes.jpg")}
+              src={asset("assets/blog-1099-rules-mistakes-cover.jpg")}
               alt="Infographic: 1099 Reporting — Deadlines, Rules, and Common Mistakes Businesses Should Know"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

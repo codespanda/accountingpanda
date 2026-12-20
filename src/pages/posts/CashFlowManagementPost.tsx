@@ -150,7 +150,7 @@ export function CashFlowManagementPost() {
         title="How to Improve Cash Flow Management: Practical Strategies for Business Growth"
         description="Practical strategies to improve cash flow — forecasting, receivables, expenses, payables, inventory, reserves, KPIs, and automation — for sustainable business growth."
         path="/blog/how-to-improve-cash-flow-management-practical-strategies-for-business-growth"
-        image={asset("assets/blog-cash-flow-management.jpg")}
+        image={asset("assets/blog-cash-flow-management-cover.jpg")}
         type="article"
         datePublished="2026-09-04"
       />
@@ -197,7 +197,7 @@ export function CashFlowManagementPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-cash-flow-management.jpg")}
+              src={asset("assets/blog-cash-flow-management-cover.jpg")}
               alt="Infographic: How to Improve Cash Flow Management — Practical Strategies for Business Growth"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

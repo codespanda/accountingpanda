@@ -133,7 +133,7 @@ export function AIBankReconciliationPost() {
         title="AI-Powered Bank Reconciliation: How It Works and Why It Matters"
         description="How AI-powered bank reconciliation works — transaction matching, confidence scores, exception detection — and why human accountants still matter."
         path="/blog/ai-powered-bank-reconciliation-how-it-works"
-        image={asset("assets/blog-ai-bank-reconciliation.jpg")}
+        image={asset("assets/blog-ai-bank-reconciliation-cover.jpg")}
         type="article"
         datePublished="2026-08-29"
       />
@@ -180,7 +180,7 @@ export function AIBankReconciliationPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-ai-bank-reconciliation.jpg")}
+              src={asset("assets/blog-ai-bank-reconciliation-cover.jpg")}
               alt="Infographic: AI-Powered Bank Reconciliation — How It Works and Why It Matters"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

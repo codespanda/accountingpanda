@@ -163,7 +163,7 @@ export function SalesTaxNexusPost() {
         title="US Sales Tax Nexus in 2026: What Every Growing Business Needs to Know"
         description="Economic nexus thresholds vary by state. We break down how to track exposure and stay compliant as you scale across the US."
         path="/blog/us-sales-tax-nexus-in-2026"
-        image={asset("assets/blog-sales-tax-nexus.jpg")}
+        image={asset("assets/blog-sales-tax-nexus-cover.jpg")}
         type="article"
         datePublished="2026-08-03"
       />
@@ -209,7 +209,7 @@ export function SalesTaxNexusPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-sales-tax-nexus.jpg")}
+              src={asset("assets/blog-sales-tax-nexus-cover.jpg")}
               alt="Infographic: US Sales Tax Nexus in 2026 — What Every Growing Business Needs to Know"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

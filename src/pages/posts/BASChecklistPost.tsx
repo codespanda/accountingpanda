@@ -181,7 +181,7 @@ export function BASChecklistPost() {
         title="BAS Preparation Checklist for Australian Businesses"
         description="A step-by-step checklist to get your Business Activity Statement filed accurately and on time, every quarter."
         path="/blog/bas-preparation-checklist-for-australian-businesses"
-        image={asset("assets/blog-bas-checklist.jpg")}
+        image={asset("assets/blog-bas-checklist-cover.jpg")}
         type="article"
         datePublished="2026-07-27"
       />
@@ -225,7 +225,7 @@ export function BASChecklistPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-bas-checklist.jpg")}
+              src={asset("assets/blog-bas-checklist-cover.jpg")}
               alt="Infographic: BAS Preparation Checklist for Australian Businesses"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

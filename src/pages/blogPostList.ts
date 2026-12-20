@@ -42,7 +42,7 @@ export const posts: Post[] = [
     date: "Sep 8, 2026",
     readTime: "11 min read",
     slug: "monthly-closing-process-a-complete-guide-for-businesses",
-    image: asset("assets/blog-monthly-closing-process.jpg"),
+    image: asset("assets/blog-monthly-closing-process-cover.jpg"),
   },
   {
     title: "1099 Reporting: Deadlines, Rules, and Common Mistakes Businesses Should Know",
@@ -52,7 +52,7 @@ export const posts: Post[] = [
     date: "Sep 7, 2026",
     readTime: "9 min read",
     slug: "1099-reporting-deadlines-rules-and-common-mistakes-businesses-should-know",
-    image: asset("assets/blog-1099-rules-mistakes.jpg"),
+    image: asset("assets/blog-1099-rules-mistakes-cover.jpg"),
   },
   {
     title: "How to Improve Cash Flow Management: Practical Strategies for Business Growth",
@@ -62,7 +62,7 @@ export const posts: Post[] = [
     date: "Sep 4, 2026",
     readTime: "9 min read",
     slug: "how-to-improve-cash-flow-management-practical-strategies-for-business-growth",
-    image: asset("assets/blog-cash-flow-management.jpg"),
+    image: asset("assets/blog-cash-flow-management-cover.jpg"),
   },
   {
     title: "AI vs. Traditional Bookkeeping: Which Is Better for Small Businesses?",
@@ -72,7 +72,7 @@ export const posts: Post[] = [
     date: "Sep 1, 2026",
     readTime: "9 min read",
     slug: "ai-vs-traditional-bookkeeping-which-is-better-for-small-businesses",
-    image: asset("assets/blog-ai-vs-traditional-bookkeeping.jpg"),
+    image: asset("assets/blog-ai-vs-traditional-bookkeeping-cover.jpg"),
   },
   {
     title: "Year-End Accounting Checklist for Small Businesses",
@@ -82,7 +82,7 @@ export const posts: Post[] = [
     date: "Aug 31, 2026",
     readTime: "8 min read",
     slug: "year-end-accounting-checklist-for-small-businesses",
-    image: asset("assets/blog-year-end-checklist.jpg"),
+    image: asset("assets/blog-year-end-checklist-cover.jpg"),
   },
   {
     title: "How AI Can Detect Accounting Errors and Fraud",
@@ -92,7 +92,7 @@ export const posts: Post[] = [
     date: "Aug 30, 2026",
     readTime: "9 min read",
     slug: "how-ai-can-detect-accounting-errors-and-fraud",
-    image: asset("assets/blog-ai-fraud-detection.jpg"),
+    image: asset("assets/blog-ai-fraud-detection-cover.jpg"),
   },
   {
     title: "AI-Powered Bank Reconciliation: How It Works and Why It Matters",
@@ -102,7 +102,7 @@ export const posts: Post[] = [
     date: "Aug 29, 2026",
     readTime: "9 min read",
     slug: "ai-powered-bank-reconciliation-how-it-works",
-    image: asset("assets/blog-ai-bank-reconciliation.jpg"),
+    image: asset("assets/blog-ai-bank-reconciliation-cover.jpg"),
   },
   {
     title: "AI Agents vs. Accounting Software: What's the Difference?",
@@ -112,7 +112,7 @@ export const posts: Post[] = [
     date: "Aug 26, 2026",
     readTime: "8 min read",
     slug: "ai-agents-vs-accounting-software-whats-the-difference",
-    image: asset("assets/blog-ai-agents-vs-accounting-software.jpg"),
+    image: asset("assets/blog-ai-agents-vs-accounting-software-cover.jpg"),
   },
   {
     title: "How CPA Firms Can Use AI During Tax Season",
@@ -122,7 +122,7 @@ export const posts: Post[] = [
     date: "Aug 25, 2026",
     readTime: "9 min read",
     slug: "how-cpa-firms-can-use-ai-during-tax-season",
-    image: asset("assets/blog-cpa-ai-tax-season.jpg"),
+    image: asset("assets/blog-cpa-ai-tax-season-cover.jpg"),
   },
   {
     title: "Will AI Replace Accountants in 2026?",
@@ -132,7 +132,7 @@ export const posts: Post[] = [
     date: "Aug 24, 2026",
     readTime: "9 min read",
     slug: "will-ai-replace-accountants-in-2026",
-    image: asset("assets/blog-ai-replace-accountants.jpg"),
+    image: asset("assets/blog-ai-replace-accountants-cover.jpg"),
   },
   {
     title: "How Financial Planning Helps Your Business Grow Faster",
@@ -142,7 +142,7 @@ export const posts: Post[] = [
     date: "Aug 16, 2026",
     readTime: "10 min read",
     slug: "how-financial-planning-helps-your-business-grow-faster",
-    image: asset("assets/blog-financial-planning.jpg"),
+    image: asset("assets/blog-financial-planning-cover.jpg"),
   },
   {
     title: "US Sales Tax Nexus in 2026: What Every Growing Business Needs to Know",
@@ -152,7 +152,7 @@ export const posts: Post[] = [
     date: "Aug 3, 2026",
     readTime: "8 min read",
     slug: "us-sales-tax-nexus-in-2026",
-    image: asset("assets/blog-sales-tax-nexus.jpg"),
+    image: asset("assets/blog-sales-tax-nexus-cover.jpg"),
   },
   {
     title: "BAS Preparation Checklist for Australian Businesses",
@@ -162,7 +162,7 @@ export const posts: Post[] = [
     date: "Jul 27, 2026",
     readTime: "5 min read",
     slug: "bas-preparation-checklist-for-australian-businesses",
-    image: asset("assets/blog-bas-checklist.jpg"),
+    image: asset("assets/blog-bas-checklist-cover.jpg"),
   },
   {
     title: "Payroll & Superannuation: Common Compliance Traps in Australia",
@@ -172,7 +172,7 @@ export const posts: Post[] = [
     date: "Jul 18, 2026",
     readTime: "7 min read",
     slug: "payroll-superannuation-common-compliance-traps-in-australia",
-    image: asset("assets/blog-payroll-superannuation.jpg"),
+    image: asset("assets/blog-payroll-superannuation-cover.jpg"),
   },
   {
     title: "When Should a Growing Business Outsource Its Accounting?",
@@ -182,7 +182,7 @@ export const posts: Post[] = [
     date: "Jul 9, 2026",
     readTime: "4 min read",
     slug: "when-should-a-growing-business-outsource-its-accounting",
-    image: asset("assets/blog-when-to-outsource.jpg"),
+    image: asset("assets/blog-when-to-outsource-cover.jpg"),
   },
   {
     title: "QuickBooks vs Xero: Which Fits Your Business in 2026?",

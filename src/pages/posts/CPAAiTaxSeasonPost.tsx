@@ -171,7 +171,7 @@ export function CPAAiTaxSeasonPost() {
         title="How CPA Firms Can Use AI During Tax Season"
         description="Practical ways CPA firms can use AI to handle tax-season workload more efficiently — while keeping professional judgment firmly in the loop."
         path="/blog/how-cpa-firms-can-use-ai-during-tax-season"
-        image={asset("assets/blog-cpa-ai-tax-season.jpg")}
+        image={asset("assets/blog-cpa-ai-tax-season-cover.jpg")}
         type="article"
         datePublished="2026-08-25"
       />
@@ -217,7 +217,7 @@ export function CPAAiTaxSeasonPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-cpa-ai-tax-season.jpg")}
+              src={asset("assets/blog-cpa-ai-tax-season-cover.jpg")}
               alt="Infographic: How CPA Firms Can Use AI During Tax Season"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

@@ -78,7 +78,7 @@ export function AIAgentsVsSoftwarePost() {
         title="AI Agents vs. Accounting Software: What's the Difference?"
         description="Accounting software executes processes. AI agents coordinate processes. Here's how the two actually differ, and why they work together rather than compete."
         path="/blog/ai-agents-vs-accounting-software-whats-the-difference"
-        image={asset("assets/blog-ai-agents-vs-accounting-software.jpg")}
+        image={asset("assets/blog-ai-agents-vs-accounting-software-cover.jpg")}
         type="article"
         datePublished="2026-08-26"
       />
@@ -123,7 +123,7 @@ export function AIAgentsVsSoftwarePost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-ai-agents-vs-accounting-software.jpg")}
+              src={asset("assets/blog-ai-agents-vs-accounting-software-cover.jpg")}
               alt="Infographic: AI Agents vs. Accounting Software — What's the Difference?"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

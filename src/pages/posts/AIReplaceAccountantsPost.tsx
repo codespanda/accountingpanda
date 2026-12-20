@@ -120,7 +120,7 @@ export function AIReplaceAccountantsPost() {
         title="Will AI Replace Accountants in 2026?"
         description="AI is replacing accounting tasks—but it is not replacing the accountant. Here's what the future accountant needs to know."
         path="/blog/will-ai-replace-accountants-in-2026"
-        image={asset("assets/blog-ai-replace-accountants.jpg")}
+        image={asset("assets/blog-ai-replace-accountants-cover.jpg")}
         type="article"
         datePublished="2026-08-24"
       />
@@ -165,7 +165,7 @@ export function AIReplaceAccountantsPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-ai-replace-accountants.jpg")}
+              src={asset("assets/blog-ai-replace-accountants-cover.jpg")}
               alt="Infographic: Will AI Replace Accountants in 2026?"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

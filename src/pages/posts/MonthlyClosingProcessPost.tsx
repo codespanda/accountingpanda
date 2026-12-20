@@ -227,7 +227,7 @@ export function MonthlyClosingProcessPost() {
         title="Monthly Closing Process: A Complete Guide for Businesses with AccountingPanda AI Accountant"
         description="An 11-step monthly close process, a full closing checklist, where AI fits in month-end close, a traditional-vs-AI-assisted comparison, and best practices for a successful close."
         path="/blog/monthly-closing-process-a-complete-guide-for-businesses"
-        image={asset("assets/blog-monthly-closing-process.jpg")}
+        image={asset("assets/blog-monthly-closing-process-cover.jpg")}
         type="article"
         datePublished="2026-09-08"
       />
@@ -274,7 +274,7 @@ export function MonthlyClosingProcessPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-monthly-closing-process.jpg")}
+              src={asset("assets/blog-monthly-closing-process-cover.jpg")}
               alt="Infographic: Monthly Closing Process — A Complete Guide for Businesses with AccountingPanda AI Accountant"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />
