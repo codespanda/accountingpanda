@@ -113,7 +113,7 @@ export function QuickBooksVsXeroPost() {
         title="QuickBooks vs Xero: Which Fits Your Business in 2026?"
         description="A practical comparison of the two most popular platforms we work in every day, for US and Australian businesses."
         path="/blog/quickbooks-vs-xero-which-fits-your-business-in-2026"
-        image={asset("assets/blog-quickbooks-vs-xero.jpg")}
+        image={asset("assets/blog-quickbooks-vs-xero-cover.jpg")}
         type="article"
         datePublished="2026-06-30"
       />
@@ -159,7 +159,7 @@ export function QuickBooksVsXeroPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-quickbooks-vs-xero.jpg")}
+              src={asset("assets/blog-quickbooks-vs-xero-cover.jpg")}
               alt="Infographic: QuickBooks vs Xero — Which Fits Your Business in 2026?"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

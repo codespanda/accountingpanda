@@ -81,7 +81,7 @@ export function Form1099Post() {
         title="1099 Reporting Deadlines You Can't Afford to Miss"
         description="Late or incorrect 1099 filings mean penalties. Here's the timeline and documentation you need in place before year-end."
         path="/blog/1099-reporting-deadlines-you-cant-afford-to-miss"
-        image={asset("assets/blog-1099-deadlines.jpg")}
+        image={asset("assets/blog-1099-deadlines-cover.jpg")}
         type="article"
         datePublished="2026-06-21"
       />
@@ -126,7 +126,7 @@ export function Form1099Post() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-1099-deadlines.jpg")}
+              src={asset("assets/blog-1099-deadlines-cover.jpg")}
               alt="Infographic: 1099 Reporting Deadlines You Can't Afford to Miss"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />

@@ -192,7 +192,7 @@ export const posts: Post[] = [
     date: "Jun 30, 2026",
     readTime: "9 min read",
     slug: "quickbooks-vs-xero-which-fits-your-business-in-2026",
-    image: asset("assets/blog-quickbooks-vs-xero.jpg"),
+    image: asset("assets/blog-quickbooks-vs-xero-cover.jpg"),
   },
   {
     title: "1099 Reporting Deadlines You Can't Afford to Miss",
@@ -202,7 +202,7 @@ export const posts: Post[] = [
     date: "Jun 21, 2026",
     readTime: "5 min read",
     slug: "1099-reporting-deadlines-you-cant-afford-to-miss",
-    image: asset("assets/blog-1099-deadlines.jpg"),
+    image: asset("assets/blog-1099-deadlines-cover.jpg"),
   },
   {
     title: "How CPA Firms Use Outsourced Support During Tax Season",
@@ -212,7 +212,7 @@ export const posts: Post[] = [
     date: "Jun 12, 2026",
     readTime: "6 min read",
     slug: "how-cpa-firms-use-outsourced-support-during-tax-season",
-    image: asset("assets/blog-cpa-outsourced-support.jpg"),
+    image: asset("assets/blog-cpa-outsourced-support-cover.jpg"),
   },
 ]
 

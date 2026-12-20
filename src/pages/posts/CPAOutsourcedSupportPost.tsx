@@ -125,7 +125,7 @@ export function CPAOutsourcedSupportPost() {
         title="How CPA Firms Use Outsourced Support During Tax Season"
         description="A look at how accounting and CPA firms extend their capacity during peak season without adding full-time headcount."
         path="/blog/how-cpa-firms-use-outsourced-support-during-tax-season"
-        image={asset("assets/blog-cpa-outsourced-support.jpg")}
+        image={asset("assets/blog-cpa-outsourced-support-cover.jpg")}
         type="article"
         datePublished="2026-06-12"
       />
@@ -170,7 +170,7 @@ export function CPAOutsourcedSupportPost() {
         <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-[22px]">
             <img
-              src={asset("assets/blog-cpa-outsourced-support.jpg")}
+              src={asset("assets/blog-cpa-outsourced-support-cover.jpg")}
               alt="Infographic: How CPA Firms Use Outsourced Support During Tax Season"
               className="w-full transition-transform duration-300 ease-out hover:scale-105"
             />
